@@ -13,24 +13,24 @@
     "format": "prettier --write \"src/**/*.{astro,ts,js,css}\""
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.4",
-    "@astrojs/mdx": "^7.0.8",
-    "@astrojs/rss": "^4.0.19",
-    "@fontsource-variable/inter": "^5.3.0",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@fontsource-variable/inter": "^5.3.2",
     "@iconify-json/heroicons": "^1.2.3",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
     "astro-icon": "^1.2.0",
-    "cva": "^1.0.0-beta.4",
+    "cva": "1.0.0-beta.8",
     "rehype-highlight": "^7.0.2",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "slugify": "^1.6.9",
-    "tailwind-merge": "^3.7.0",
-    "tailwindcss": "^4.3.3"
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6.0.3"
