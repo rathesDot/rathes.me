@@ -33,8 +33,8 @@ importers:
         specifier: ^1.2.0
         version: 1.2.0
       cva:
-        specifier: 1.0.0-beta.8
-        version: 1.0.0-beta.8(typescript@6.0.3)
+        specifier: 1.0.0-beta.12
+        version: 1.0.0-beta.12(typescript@6.0.3)
       rehype-highlight:
         specifier: ^7.0.2
         version: 7.0.2
@@ -1314,10 +1314,10 @@ packages:
     resolution: {integrity: sha512-0LrrStPOdJj+SPCCrGhzryycLjwcgUSHBtxNA8aIDxf0GLsRh1cKYhB00Gd1lDOS4yGH69+SNn13+TWbVHETFQ==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0, npm: '>=7.0.0'}
 
-  cva@1.0.0-beta.8:
-    resolution: {integrity: sha512-d77ya4Ga/0Mzam9X99EVpbg9V+sfyEni7cM8Hu42GFAe0GtchBO1CUA803XPLRAYtg1VvVyUHt8z4kQycp2yug==}
+  cva@1.0.0-beta.12:
+    resolution: {integrity: sha512-Xn85p3Jyr4oVh5t69/9uOyKlEazrYdolpXXPB1bpr5apy1MS76lde5ET/WLRk3TZNldsXnj/e4Dpyh1NXFSgUg==}
     peerDependencies:
-      typescript: '>= 4.5.5'
+      typescript: '>= 6.0.0'
     peerDependenciesMeta:
       typescript:
         optional: true
@@ -3814,7 +3814,7 @@ snapshots:
     dependencies:
       css-tree: 2.2.1
 
-  cva@1.0.0-beta.8(typescript@6.0.3):
+  cva@1.0.0-beta.12(typescript@6.0.3):
     dependencies:
       clsx: 2.1.1
     optionalDependencies:
