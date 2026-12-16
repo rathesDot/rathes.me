@@ -13,13 +13,13 @@
     "format": "prettier --write \"src/**/*.{astro,ts,js,css}\""
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.4",
-    "@astrojs/mdx": "^7.0.8",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.0",
     "@astrojs/rss": "^4.0.19",
     "@fontsource-variable/inter": "^5.3.0",
     "@iconify-json/heroicons": "^1.2.3",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.2",
+    "astro": "^7.5.2",
     "astro-icon": "^1.2.0",
     "cva": "1.0.0-beta.8",
     "rehype-highlight": "^7.0.2",
