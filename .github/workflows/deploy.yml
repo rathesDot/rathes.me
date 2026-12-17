@@ -32,7 +32,7 @@ jobs:
       - run: pnpm build
       - name: Deploy
         run: >-
-          pnpm dlx wrangler@4.162.0 pages deploy dist
+          pnpm dlx wrangler@4.174.0 pages deploy dist
           --project-name rathes-me
           --branch "$BRANCH"
           --commit-hash "$GITHUB_SHA"
