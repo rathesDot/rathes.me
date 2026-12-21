@@ -1,9 +1,8 @@
 ---
 import { Icon } from "astro-icon/components"
 
-import ExternalText from "@/components/ExternalText.astro"
-
 import Layout from "@/layouts/Layout.astro"
+import PostRow from "@/patterns/PostRow.astro"
 import Search from "@/patterns/Search.astro"
 
 import Heading, { heading } from "@/components/Heading.astro"
@@ -97,24 +96,11 @@ const summaryStyles = heading({
                   />
                   {year}
                 </summary>
-                <ListContainer class="mt-3 space-y-2 pl-5">
+                <ul class="mt-4 pl-5">
                   {posts.map((post) => (
-                    <ListEntry
-                      data-post={`${post.title} ${post.link}`.toLowerCase()}
-                    >
-                      <ListLink
-                        href={post.link}
-                        lang={post.lang}
-                      >
-                        {post.external ? (
-                          <ExternalText>{post.title}</ExternalText>
-                        ) : (
-                          post.title
-                        )}
-                      </ListLink>
-                    </ListEntry>
+                    <PostRow post={post} />
                   ))}
-                </ListContainer>
+                </ul>
               </details>
             </ListRoot>
           </div>
