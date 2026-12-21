@@ -1,0 +1,36 @@
+---
+import ExternalText from "@/components/ExternalText.astro"
+
+import { formatPostDate, type Post } from "@/services/blog"
+
+type Props = {
+  post: Post
+}
+
+const { post } = Astro.props
+---
+
+{/*
+  One post in a ruled list: the title with its date on the right on desktop,
+  and the date under the title on mobile.
+*/}
+<li
+  class="border-b border-neutral-200 dark:border-neutral-800"
+  data-post={`${post.title} ${post.link}`.toLowerCase()}
+>
+  <a
+    href={post.link}
+    lang={post.lang}
+    class="flex flex-col gap-1 pt-2 pb-2 antialiased transition-opacity duration-200 md:flex-row md:items-start md:justify-between md:gap-4 md:pt-[15px] md:pb-[17px]"
+  >
+    <span class="text-sm font-semibold text-neutral-950 dark:text-neutral-50">
+      {post.external ? <ExternalText>{post.title}</ExternalText> : post.title}
+    </span>
+    <time
+      datetime={post.date}
+      class="shrink-0 text-xs text-neutral-600 md:pt-0.5 dark:text-neutral-400"
+    >
+      {formatPostDate(post.date)}
+    </time>
+  </a>
+</li>

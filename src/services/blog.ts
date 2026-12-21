@@ -116,3 +116,26 @@ export const groupPostsByYear = (posts: Post[]): { [key: number]: Post[] } => {
 export const getSortedGroups = (groups: { [key: number]: Post[] }) => {
   return Object.entries(groups).sort((a, b) => (a < b ? 1 : b < a ? -1 : 0))
 }
+
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+]
+
+// "16 Dec": the day and short month a post row shows next to its title. The
+// months are spelled out here rather than taken from Intl, whose en-GB
+// September is "Sept".
+export const formatPostDate = (date: string): string => {
+  const parsed = new Date(Date.parse(date))
+  return `${parsed.getUTCDate()} ${MONTHS[parsed.getUTCMonth()]}`
+}

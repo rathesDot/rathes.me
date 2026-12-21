@@ -3,7 +3,6 @@ import { Image } from "astro:assets"
 
 import Layout from "@/layouts/Layout.astro"
 
-import ExternalText from "@/components/ExternalText.astro"
 import Heading, { heading } from "@/components/Heading.astro"
 import Link from "@/components/Link.astro"
 import Logo from "@/components/Logo.astro"
@@ -11,12 +10,12 @@ import SiteSchema from "@/components/SiteSchema.astro"
 import ListRoot from "@/components/list/Root.astro"
 import ListContainer from "@/components/list/Container.astro"
 import ListItem from "@/components/list/Item.astro"
-import ListLink from "@/components/list/Link.astro"
 import ListSubtitle from "@/components/list/Subtitle.astro"
 
 import { getLatestBlogposts } from "@/services/blog"
 import { getCurrentlyReading } from "@/services/books"
 
+import PostRow from "@/patterns/PostRow.astro"
 import WorkTile from "@/patterns/WorkTile.astro"
 
 import OffsetImage from "@/assets/home/offset.png"
@@ -136,27 +135,9 @@ const books = getCurrentlyReading()
           Read more
         </Link>
       </header>
-      <ListRoot>
-        <ListContainer class="home-blog-list">
-          {posts.map((post) => (
-            <ListItem>
-              <div class="max-w-[52ch]">
-                <ListLink
-                  href={post.link}
-                  lang={post.lang}
-                  class="transition-opacity duration-200"
-                >
-                  {post.external ? (
-                    <ExternalText>{post.title}</ExternalText>
-                  ) : (
-                    post.title
-                  )}
-                </ListLink>
-              </div>
-            </ListItem>
-          ))}
-        </ListContainer>
-      </ListRoot>
+      <ul class="home-blog-list">
+        {posts.map((post) => <PostRow post={post} />)}
+      </ul>
     </section>
 
     <section class="py-4">
