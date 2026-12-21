@@ -29,9 +29,7 @@ const { image, title, caption, mode = "portrait" } = Astro.props as Props
 <figure class={container({ mode })}>
   <Image src={image} alt={title} />
   {caption && (
-    <figcaption
-      class="px-4 text-xs text-neutral-500 md:px-0 dark:text-neutral-400"
-    >
+    <figcaption class="px-4 text-xs text-neutral-500 md:px-0 dark:text-neutral-400">
       {caption}
     </figcaption>
   )}

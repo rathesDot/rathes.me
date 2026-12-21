@@ -74,19 +74,16 @@ const books = getCurrentlyReading()
       <span data-intro-logo class="inline-block align-top">
         <Logo size={36} class="text-neutral-900 dark:text-neutral-100" />
       </span>
-      <p
-        class="mx-auto mt-4 max-w-[572px] text-lg leading-normal text-neutral-900 antialiased md:text-[22px] dark:text-neutral-100"
-      >
+      <p class="mx-auto mt-4 max-w-[572px] text-lg leading-normal text-neutral-900 antialiased md:text-[22px] dark:text-neutral-100">
         I'm Rathes Sachchithananthan, a software engineer at{" "}
         <Link href="https://www.buffer.com/">Buffer</Link>, a founder at heart,
         and a diaspora Tamil living with my family in{" "}
-        <Link href="https://maps.app.goo.gl/EtXN9kDEX3PuJy9P8"
-          >a small town in Germany</Link
-        >.
+        <Link href="https://maps.app.goo.gl/EtXN9kDEX3PuJy9P8">
+          {"a small town in Germany"}
+        </Link>
+        {"."}
       </p>
-      <ul
-        class="mt-[18px] flex flex-wrap justify-center gap-x-[18px] gap-y-2 text-xs font-medium tracking-[0.06em] uppercase"
-      >
+      <ul class="mt-[18px] flex flex-wrap justify-center gap-x-[18px] gap-y-2 text-xs font-medium tracking-[0.06em] uppercase">
         {introLinks.map((link) => (
           <li>
             <Link href={link.href} class="text-neutral-900">
@@ -98,7 +95,9 @@ const books = getCurrentlyReading()
     </section>
 
     <section aria-labelledby="work-heading" class="md:pt-6">
-      <h2 id="work-heading" class="sr-only">Work</h2>
+      <h2 id="work-heading" class="sr-only">
+        Work
+      </h2>
       <div class="space-y-8">
         <WorkTile {...featured} sizes="(min-width: 768px) 704px, 100vw" />
         <div class="grid gap-8 md:grid-cols-2 md:gap-4">
@@ -136,7 +135,9 @@ const books = getCurrentlyReading()
         </Link>
       </header>
       <ul class="home-blog-list">
-        {posts.map((post) => <PostRow post={post} />)}
+        {posts.map((post) => (
+          <PostRow post={post} />
+        ))}
       </ul>
     </section>
 
@@ -196,9 +197,7 @@ const books = getCurrentlyReading()
           column; the spacer after the last photo stops it with the column's
           16px padding at the end of the scroll (4px gap + 12px spacer).
         */}
-        <div
-          class="-mx-4 flex flex-nowrap items-start gap-1 overflow-x-auto pb-2 pl-4 after:block after:w-3 after:shrink-0 after:content-[''] md:mx-0 md:pl-0 md:after:hidden"
-        >
+        <div class="-mx-4 flex flex-nowrap items-start gap-1 overflow-x-auto pb-2 pl-4 after:block after:w-3 after:shrink-0 after:content-[''] md:mx-0 md:pl-0 md:after:hidden">
           <div class="flex-none">
             <Image
               src={CoaldropYards1}

@@ -25,9 +25,9 @@ const rated = !!book.rating
   ) : (
     <a class="block w-full text-left" href={book.url}>
       <span class="block">
-        <ExternalText arrowClass="hidden sm:inline-block"
-          >{book.title}</ExternalText
-        >
+        <ExternalText arrowClass="hidden sm:inline-block">
+          {book.title}
+        </ExternalText>
       </span>
       <ListSubtitle>by {book.author}</ListSubtitle>
     </a>

@@ -17,6 +17,8 @@ const head = match ? match[1] : html
 const last = match ? match[2] : ""
 ---
 
-<Fragment set:html={head} /><span class="whitespace-nowrap"
-  ><Fragment set:html={last} /><ExternalArrow class={arrowClass} /></span
->
+<Fragment set:html={head} />
+<span class="whitespace-nowrap">
+  <Fragment set:html={last} />
+  <ExternalArrow class={arrowClass} />
+</span>

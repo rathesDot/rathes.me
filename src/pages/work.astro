@@ -98,7 +98,10 @@ const studies: Study[] = [
       {
         caption: "Tamil script table",
         images: [
-          { src: LearnTamil2, alt: "The Tamil script table on Learn Tamil Online" },
+          {
+            src: LearnTamil2,
+            alt: "The Tamil script table on Learn Tamil Online",
+          },
         ],
       },
       {
@@ -116,7 +119,9 @@ const studies: Study[] = [
       },
       {
         caption: "Dictionary",
-        images: [{ src: LearnTamil5, alt: "The Learn Tamil Online dictionary" }],
+        images: [
+          { src: LearnTamil5, alt: "The Learn Tamil Online dictionary" },
+        ],
       },
     ],
   },
@@ -225,68 +230,68 @@ const galleryBleed = "-mx-4 md:mx-[calc(50%-min(480px,50vw-32px))]"
     <h1 class="sr-only">Work</h1>
     <Paragraph>
       After hours, I build things at{" "}
-      <Link href="https://aheenam.com" target="_blank">Aheenam</Link>, a studio
-      for the ideas I can't leave alone. Most of them are small, focused apps
-      for macOS, iOS and the web. Some have shipped, and others are still
-      taking shape.
+      <Link href="https://aheenam.com" target="_blank">
+        Aheenam
+      </Link>
+      {","} a studio for the ideas I can't leave alone. Most of them are small,
+      focused apps for macOS, iOS and the web. Some have shipped, and others are
+      still taking shape.
     </Paragraph>
 
     <div class="mt-10 space-y-20 md:mt-24 md:space-y-28">
-      {
-        studies.map((study) => (
-          <section id={study.id} class="scroll-mt-24 space-y-6 md:space-y-8">
-            <div>
-              <h2 class="text-base font-semibold text-neutral-950 antialiased dark:text-white">
-                {study.name}
-              </h2>
-              <p class="mt-0.5 text-sm text-neutral-500 antialiased dark:text-neutral-400">
-                {study.meta}
-              </p>
-              <div class="mt-4 flex flex-col gap-3">
-                {study.paragraphs.map((paragraph) => (
-                  <Paragraph class="mb-0">{paragraph}</Paragraph>
+      {studies.map((study) => (
+        <section id={study.id} class="scroll-mt-24 space-y-6 md:space-y-8">
+          <div>
+            <h2 class="text-base font-semibold text-neutral-950 antialiased dark:text-white">
+              {study.name}
+            </h2>
+            <p class="mt-0.5 text-sm text-neutral-500 antialiased dark:text-neutral-400">
+              {study.meta}
+            </p>
+            <div class="mt-4 flex flex-col gap-3">
+              {study.paragraphs.map((paragraph) => (
+                <Paragraph class="mb-0">{paragraph}</Paragraph>
+              ))}
+              <Paragraph class="mb-0">
+                {study.links.map((link, index) => (
+                  <>
+                    {index > 0 && <span class="mx-2">·</span>}
+                    <Link href={link.href} target="_blank">
+                      {link.label}
+                    </Link>
+                  </>
                 ))}
-                <Paragraph class="mb-0">
-                  {study.links.map((link, index) => (
-                    <>
-                      {index > 0 && <span class="mx-2">·</span>}
-                      <Link href={link.href} target="_blank">
-                        {link.label}
-                      </Link>
-                    </>
-                  ))}
-                </Paragraph>
-              </div>
+              </Paragraph>
             </div>
+          </div>
 
-            <div class:list={[galleryBleed, "space-y-6"]}>
-              <StudyFigure {...study.hero} size="hero" />
-              {study.details && (
-                <div class="grid gap-5 md:grid-cols-2 md:gap-4">
-                  {study.details.map((figure) => (
-                    <StudyFigure {...figure} size="detail" />
-                  ))}
-                </div>
-              )}
-            </div>
-          </section>
-        ))
-      }
+          <div class:list={[galleryBleed, "space-y-6"]}>
+            <StudyFigure {...study.hero} size="hero" />
+            {study.details && (
+              <div class="grid gap-5 md:grid-cols-2 md:gap-4">
+                {study.details.map((figure) => (
+                  <StudyFigure {...figure} size="detail" />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      ))}
 
       <section>
-        <Heading as="h2" level="small">Smaller things</Heading>
+        <Heading as="h2" level="small">
+          Smaller things
+        </Heading>
         <ul class="mt-3 border-t border-neutral-200 dark:border-neutral-800">
-          {
-            smallerThings.map((thing) => (
-              <RuledRow
-                href={thing.href}
-                target="_blank"
-                title={thing.name}
-                meta={thing.description}
-                external
-              />
-            ))
-          }
+          {smallerThings.map((thing) => (
+            <RuledRow
+              href={thing.href}
+              target="_blank"
+              title={thing.name}
+              meta={thing.description}
+              external
+            />
+          ))}
         </ul>
       </section>
     </div>

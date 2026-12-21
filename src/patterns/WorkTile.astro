@@ -22,10 +22,8 @@ const { href, image, name, description, alt, sizes } = Astro.props
     sizes={sizes}
     class="aspect-[16/10] w-full object-cover"
   />
-  <p
-    class="mt-2.5 text-sm text-neutral-500 antialiased dark:text-neutral-400"
-  >
-    <span class="text-neutral-900 dark:text-neutral-100">{name}</span>{" "}
-    - {description}
+  <p class="mt-2.5 text-sm text-neutral-500 antialiased dark:text-neutral-400">
+    <span class="text-neutral-900 dark:text-neutral-100">{name}</span> -{" "}
+    {description}
   </p>
 </a>
