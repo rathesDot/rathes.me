@@ -7,6 +7,7 @@ import Card from "@/components/Card.astro"
 import ExternalText from "@/components/ExternalText.astro"
 import Heading, { heading } from "@/components/Heading.astro"
 import Link from "@/components/Link.astro"
+import Logo from "@/components/Logo.astro"
 import SiteSchema from "@/components/SiteSchema.astro"
 import ListRoot from "@/components/list/Root.astro"
 import ListContainer from "@/components/list/Container.astro"
@@ -20,7 +21,13 @@ import { getCurrentlyReading } from "@/services/books"
 import CoaldropYards1 from "@/assets/photos/202509_coaldrop_yards_1.jpg"
 import CoaldropYards2 from "@/assets/photos/202509_coaldrop_yards_2.jpg"
 import CoaldropYards3 from "@/assets/photos/202509_coaldrop_yards_3.jpg"
-import Paragraph from "../components/Paragraph.astro"
+
+const introLinks = [
+  { href: "https://bsky.app/profile/rathes.me", label: "Bluesky" },
+  { href: "https://instagram.com/tamizhographer", label: "Instagram" },
+  { href: "https://github.com/rathesDot", label: "GitHub" },
+  { href: "/links", label: "All links" },
+]
 
 const posts = await getLatestBlogposts()
 const books = getCurrentlyReading()
@@ -30,34 +37,39 @@ const cardStyles =
 ---
 
 <Layout
+  introLogo
   title="Rathes Sachchithananthan"
   documentTitle="Rathes Sachchithananthan"
   path="/"
 >
   <main class="space-y-12">
     <SiteSchema />
-    <section class="pt-8">
-      <Heading as="h1" class="max-w-[32ch]">
-        Hey, I'm Rathes Sachchithananthan!
-        <span class="block text-neutral-400">Engineer, Maker & Founder.</span>
-      </Heading>
-      <Paragraph>
-        I live with my wonderful wife and son in{" "}
-        <Link href="https://maps.app.goo.gl/EtXN9kDEX3PuJy9P8">
-          a small town in Germany
-        </Link>
-        . Interested in fitness, languages, books & cooking.
-      </Paragraph>
-      <Paragraph>
-        Currently, I work as a senior software engineer at{" "}
-        <Link href="https://www.buffer.com/" target="_blank">
-          Buffer
-        </Link>{" "}
-        building tools to help small businesses get off the ground and grow.
-      </Paragraph>
-      <Paragraph>
-        Follow me on <Link href="/links">Blueksy, Instagram and more</Link>.
-      </Paragraph>
+    <section class="pt-9 text-center md:pt-14">
+      <h1 class="sr-only">Rathes Sachchithananthan</h1>
+      <span data-intro-logo class="inline-block align-top">
+        <Logo size={36} class="text-neutral-900 dark:text-neutral-100" />
+      </span>
+      <p
+        class="mx-auto mt-4 max-w-[572px] text-lg leading-normal text-neutral-900 antialiased md:text-[22px] dark:text-neutral-100"
+      >
+        I'm Rathes Sachchithananthan, a software engineer at{" "}
+        <Link href="https://www.buffer.com/">Buffer</Link>, a founder at heart,
+        and a diaspora Tamil living with my family in{" "}
+        <Link href="https://maps.app.goo.gl/EtXN9kDEX3PuJy9P8"
+          >a small town in Germany</Link
+        >.
+      </p>
+      <ul
+        class="mt-[18px] flex flex-wrap justify-center gap-x-[18px] gap-y-2 text-xs font-medium tracking-[0.06em] uppercase"
+      >
+        {introLinks.map((link) => (
+          <li>
+            <Link href={link.href} class="text-neutral-900">
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section class="py-4">

@@ -9,9 +9,16 @@ import ExternalText from "@/components/ExternalText.astro"
 import Logo from "@/components/Logo.astro"
 import SayHi from "@/patterns/SayHi.astro"
 
-type Props = BaseLayoutProps
+import { cx } from "@/src/cva.config"
 
-const props = Astro.props
+type Props = BaseLayoutProps & {
+  // The page shows its own large logo at the top (the home intro). The nav
+  // logo then stays hidden until that one has scrolled away; see
+  // scripts/intro-logo.ts.
+  introLogo?: boolean
+}
+
+const { introLogo = false, ...props } = Astro.props
 
 const navItems = [
   { href: "/about", label: "About" },
@@ -33,7 +40,12 @@ const navItems = [
         <a
           href="/"
           title="Home"
-          class="block px-1 py-4 text-sm text-neutral-900 antialiased dark:text-neutral-400"
+          data-nav-logo={introLogo ? "" : undefined}
+          class={cx(
+            "block px-1 py-4 text-sm text-neutral-900 antialiased dark:text-neutral-400",
+            introLogo &&
+              "opacity-0 transition-opacity duration-200 group-data-open:opacity-100 data-shown:opacity-100"
+          )}
         >
           <Logo size={20} class="text-neutral-900 dark:text-neutral-400" />
         </a>
@@ -96,4 +108,5 @@ const navItems = [
   </div>
 
   <script src="../scripts/nav-menu.ts"></script>
+  {introLogo && <script src="../scripts/intro-logo.ts" />}
 </BaseLayout>
