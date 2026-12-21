@@ -1,0 +1,31 @@
+---
+import { Image } from "astro:assets"
+import type { ImageMetadata } from "astro"
+
+type Props = {
+  href: string
+  image: ImageMetadata
+  name: string
+  description: string
+  alt: string
+  sizes: string
+}
+
+const { href, image, name, description, alt, sizes } = Astro.props
+---
+
+<a href={href} class="block">
+  <Image
+    src={image}
+    alt={alt}
+    widths={[344, 704, 1408]}
+    sizes={sizes}
+    class="aspect-[16/10] w-full object-cover"
+  />
+  <p
+    class="mt-2.5 text-sm text-neutral-500 antialiased dark:text-neutral-400"
+  >
+    <span class="text-neutral-900 dark:text-neutral-100">{name}</span>{" "}
+    - {description}
+  </p>
+</a>

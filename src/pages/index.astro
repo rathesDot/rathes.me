@@ -3,7 +3,6 @@ import { Image } from "astro:assets"
 
 import Layout from "@/layouts/Layout.astro"
 
-import Card from "@/components/Card.astro"
 import ExternalText from "@/components/ExternalText.astro"
 import Heading, { heading } from "@/components/Heading.astro"
 import Link from "@/components/Link.astro"
@@ -18,9 +17,39 @@ import ListSubtitle from "@/components/list/Subtitle.astro"
 import { getLatestBlogposts } from "@/services/blog"
 import { getCurrentlyReading } from "@/services/books"
 
+import WorkTile from "@/patterns/WorkTile.astro"
+
+import OffsetImage from "@/assets/home/offset.png"
+import AisleZeroImage from "@/assets/home/aisle-zero.png"
+import LearnTamilImage from "@/assets/home/learn-tamil.png"
 import CoaldropYards1 from "@/assets/photos/202509_coaldrop_yards_1.jpg"
 import CoaldropYards2 from "@/assets/photos/202509_coaldrop_yards_2.jpg"
 import CoaldropYards3 from "@/assets/photos/202509_coaldrop_yards_3.jpg"
+
+const featured = {
+  href: "/work#offset",
+  image: OffsetImage,
+  name: "Offset",
+  description: "Menubar app to manage timezones",
+  alt: "Offset's menu open from the macOS menu bar, listing colleagues and their local times over a glowing globe",
+}
+
+const more = [
+  {
+    href: "/work#aisle-zero",
+    image: AisleZeroImage,
+    name: "Aisle Zero",
+    description: "Grocery list that learns your store",
+    alt: "The Aisle Zero app icon on a beige background",
+  },
+  {
+    href: "/work#learn-tamil-online",
+    image: LearnTamilImage,
+    name: "Learn Tamil Online",
+    description: "Platform to practise Tamil",
+    alt: "Two pages of Learn Tamil Online: the home page and the Tamil script table",
+  },
+]
 
 const introLinks = [
   { href: "https://bsky.app/profile/rathes.me", label: "Bluesky" },
@@ -31,9 +60,6 @@ const introLinks = [
 
 const posts = await getLatestBlogposts()
 const books = getCurrentlyReading()
-
-const cardStyles =
-  "flex items-center justify-between hover:bg-neutral-100 hover:border-neutral-100 dark:hover:bg-neutral-900/70 dark:hover:border-neutral-900/70 transition-colors"
 ---
 
 <Layout
@@ -72,53 +98,24 @@ const cardStyles =
       </ul>
     </section>
 
-    <section class="py-4">
-      <header class="mb-2 flex items-center">
-        <Heading as="h2" level="small">
-          Current projects
-        </Heading>
-        <span class="px-2">&middot;</span>
-        <Link
-          class={heading({
-            level: "small",
-            class:
-              "text-neutral-400 hover:text-neutral-600 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors duration-300",
-          })}
-          href="/work"
-          underlined={false}
-        >
-          See more
-        </Link>
-      </header>
-      <ul class="space-y-2">
-        <li>
-          <Card
-            href="https://aheenam.com/apps/aisle-zero"
-            target="_blank"
-            class={cardStyles}
+    <section aria-labelledby="work-heading" class="md:pt-6">
+      <h2 id="work-heading" class="sr-only">Work</h2>
+      <div class="space-y-8">
+        <WorkTile {...featured} sizes="(min-width: 768px) 704px, 100vw" />
+        <div class="grid gap-8 md:grid-cols-2 md:gap-4">
+          {more.map((project) => (
+            <WorkTile {...project} sizes="(min-width: 768px) 344px, 100vw" />
+          ))}
+        </div>
+        <div class="md:py-4 md:text-center">
+          <a
+            href="/work"
+            class="text-sm font-semibold text-neutral-400 antialiased transition-colors hover:text-neutral-600 dark:hover:text-neutral-100"
           >
-            Aisle Zero
-          </Card>
-        </li>
-        <li>
-          <Card
-            href="https://learn-tamil.com/"
-            target="_blank"
-            class={cardStyles}
-          >
-            Learn Tamil Online
-          </Card>
-        </li>
-        <li>
-          <Card
-            href="https://aheenam.com/apps/offset"
-            target="_blank"
-            class={cardStyles}
-          >
-            Offset
-          </Card>
-        </li>
-      </ul>
+            All projects
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="py-4">
