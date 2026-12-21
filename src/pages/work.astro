@@ -1,65 +1,219 @@
 ---
+import type { ImageMetadata } from "astro"
+
 import Layout from "@/layouts/Layout.astro"
-import Link from "@/components/Link.astro"
 import Heading from "@/components/Heading.astro"
+import Link from "@/components/Link.astro"
 import Paragraph from "@/components/Paragraph.astro"
-import ProjectCard from "@/patterns/ProjectCard.astro"
+import RuledRow from "@/patterns/RuledRow.astro"
+import StudyFigure from "@/patterns/StudyFigure.astro"
 
-import OffsetPreview from "@/assets/images/offset-preview.png"
-import CalaisPreview from "@/assets/images/calais-preview.png"
-import LearnTamilPreview from "@/assets/images/learn-tamil-preview.png"
+import Offset from "@/assets/work/offset.png"
+import OffsetLight from "@/assets/work/off-light.png"
+import OffsetDark from "@/assets/work/off-dark.png"
+import LearnTamil1 from "@/assets/work/lt1.png"
+import LearnTamil2 from "@/assets/work/lt2.png"
+import LearnTamil3 from "@/assets/work/lt3.png"
+import LearnTamil4 from "@/assets/work/lt4.png"
+import LearnTamil5 from "@/assets/work/lt5.png"
+import WorkoutTimer1 from "@/assets/work/wt1.png"
+import WorkoutTimer2 from "@/assets/work/wt2.png"
+import WorkoutTimer3 from "@/assets/work/wt3.png"
+import WorkoutTimer4 from "@/assets/work/wt4.png"
+import Maxout1 from "@/assets/work/mx1.png"
+import Maxout2 from "@/assets/work/mx2.png"
+import Maxout3 from "@/assets/work/mx3.png"
+import AisleZero from "@/assets/work/aisle-zero.png"
 
-const projects = [
+type Figure = {
+  caption: string
+  // "cover" fills the 16:10 tile; "inset" centres a smaller screenshot on a
+  // grey tile; "phones" lines several phone screens up on a grey tile.
+  kind?: "cover" | "inset" | "phones"
+  images: { src: ImageMetadata; alt: string }[]
+}
+
+type Study = {
+  id: string
+  name: string
+  meta: string
+  paragraphs: string[]
+  links: { label: string; href: string }[]
+  hero: Figure
+  details?: Figure[]
+}
+
+const studies: Study[] = [
   {
-    title: "Aisle Zero",
-    description:
-      "The pre-shop grocery list that learns your store, so you never backtrack down another aisle.",
-    href: "https://aheenam.com/apps/aisle-zero",
+    id: "offset",
+    name: "Offset",
+    meta: "macOS app · Shipped",
+    paragraphs: [
+      "My first fully native macOS app. It lives in the menu bar and shows my colleagues' local times, so I can see at a glance who's still around before I send a message.",
+      "Names, photos and time zones stay on the device. No accounts, no tracking, no ads. Version 2.0 is out now.",
+    ],
+    links: [
+      {
+        label: "Mac App Store",
+        href: "https://apps.apple.com/gb/app/offset-timezones/id6754251834?mt=12",
+      },
+      { label: "aheenam.com", href: "https://aheenam.com/apps/offset" },
+    ],
+    hero: {
+      caption: "The menu, opened from the menu bar",
+      images: [
+        {
+          src: Offset,
+          alt: "Offset's menu open from the macOS menu bar, listing colleagues and their local times",
+        },
+      ],
+    },
+    details: [
+      {
+        caption: "Light mode",
+        kind: "inset",
+        images: [{ src: OffsetLight, alt: "Offset's menu in light mode" }],
+      },
+      {
+        caption: "Dark mode",
+        kind: "inset",
+        images: [{ src: OffsetDark, alt: "Offset's menu in dark mode" }],
+      },
+    ],
   },
   {
-    title: "Maxout",
-    description:
-      "A companion that helps you organize and maintain a healthy lifestyle — the knowledge and tooling in one place.",
-    href: "https://getmaxout.app",
+    id: "learn-tamil-online",
+    name: "Learn Tamil Online",
+    meta: "Web platform · Live",
+    paragraphs: [
+      "Tamil is one of the oldest languages still spoken, and the one I think and feel in. I built this to help people learn it and keep practising it.",
+      "It has the full script table, a script quiz, songs shown one line at a time and a dictionary.",
+    ],
+    links: [{ label: "learn-tamil.com", href: "https://learn-tamil.com" }],
+    hero: {
+      caption: "Home page",
+      images: [{ src: LearnTamil1, alt: "The Learn Tamil Online home page" }],
+    },
+    details: [
+      {
+        caption: "Tamil script table",
+        images: [
+          { src: LearnTamil2, alt: "The Tamil script table on Learn Tamil Online" },
+        ],
+      },
+      {
+        caption: "Script quiz",
+        images: [{ src: LearnTamil3, alt: "The Tamil script quiz" }],
+      },
+      {
+        caption: "A song, line by line",
+        images: [
+          {
+            src: LearnTamil4,
+            alt: "A Tamil song shown one line at a time with its transliteration",
+          },
+        ],
+      },
+      {
+        caption: "Dictionary",
+        images: [{ src: LearnTamil5, alt: "The Learn Tamil Online dictionary" }],
+      },
+    ],
   },
   {
-    title: "Learn Tamil Online",
-    description:
-      "One of the oldest living languages, close to my heart — a platform to learn and practice Tamil.",
-    href: "https://learn-tamil.com/",
-    image: LearnTamilPreview,
-    imageAlt:
-      "Image showcasing a book cover on the left and two screens of the Learn Tamil App in the center and right",
+    id: "workout-timer",
+    name: "Workout Timer",
+    meta: "iOS app · Shipped",
+    paragraphs: [
+      "A simple, focused interval timer for workouts: work, rest, rounds and exercises, with audio and haptic cues so I can keep my eyes off the screen.",
+      "No ads, no tracking, no subscriptions.",
+    ],
+    links: [
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/gb/app/workout-timer-by-maxout/id6758915149",
+      },
+    ],
+    hero: {
+      caption: "Setup, Countdown, Active workout, Rest period",
+      kind: "phones",
+      images: [
+        { src: WorkoutTimer1, alt: "Setting up a workout in Workout Timer" },
+        { src: WorkoutTimer2, alt: "The countdown before a workout starts" },
+        { src: WorkoutTimer3, alt: "An active workout with its timer ring" },
+        { src: WorkoutTimer4, alt: "A rest period between rounds" },
+      ],
+    },
   },
   {
-    title: "Offset",
-    description:
-      "My first fully native macOS app — a menubar to check colleagues' local times across time zones.",
-    href: "https://aheenam.com/apps/offset",
-    image: OffsetPreview,
-    imageAlt: "Preview of the macOS menubar app 'Offset'",
+    id: "maxout",
+    name: "Maxout",
+    meta: "Web app · Coming soon",
+    paragraphs: [
+      "A companion for training, eating and sleeping healthier, with the knowledge and the tools in one place, whatever your goals are.",
+      "The first tools are a one-rep max calculator and a plate load calculator.",
+    ],
+    links: [{ label: "getmaxout.app", href: "https://getmaxout.app" }],
+    hero: {
+      caption: "Landing page",
+      images: [{ src: Maxout1, alt: "The Maxout landing page" }],
+    },
+    details: [
+      {
+        caption: "One rep max calculator",
+        images: [{ src: Maxout2, alt: "Maxout's one rep max calculator" }],
+      },
+      {
+        caption: "Plate load calculator",
+        images: [{ src: Maxout3, alt: "Maxout's plate load calculator" }],
+      },
+    ],
   },
   {
-    title: "Workout Timer",
-    description:
-      "A simple, focused interval timer for iOS to manage your workout sessions with fully customizable settings.",
-    href: "https://aheenam.com/apps/workout-timer",
+    id: "aisle-zero",
+    name: "Aisle Zero",
+    meta: "iOS app · Coming soon",
+    paragraphs: [
+      "A grocery list that learns the order you walk each store and sorts the list to match, so you never backtrack down an aisle.",
+      "Everything stays on your device, with no account. Free to try, with a one-time Pro unlock.",
+    ],
+    links: [
+      { label: "aheenam.com", href: "https://aheenam.com/apps/aisle-zero" },
+    ],
+    hero: {
+      caption: "Placeholder until screenshots are ready",
+      images: [{ src: AisleZero, alt: "The Aisle Zero app icon" }],
+    },
   },
+]
+
+const smallerThings = [
   {
-    title: "The Kegel Club",
-    description:
-      "A simple, private pelvic floor trainer that keeps every exercise, reminder and streak entirely on your device.",
+    name: "The Kegel Club",
+    description: "Private pelvic floor trainer",
     href: "https://aheenam.com/apps/the-kegel-club",
   },
   {
-    title: "Calais",
-    description:
-      "A personal portfolio theme I built as an exploration for my own site — a minimal approach with a single accent color.",
+    name: "Todos",
+    description: "Todo app without the overhead",
+    href: "https://todos.aheenam.com",
+  },
+  {
+    name: "Scratchpad",
+    description: "Markdown notes you share by link",
+    href: "https://scratchpad.aheenam.com",
+  },
+  {
+    name: "Calais",
+    description: "Minimal portfolio theme",
     href: "https://aheenam.com/templates/calais",
-    image: CalaisPreview,
-    imageAlt: "Preview of template named 'Calais'",
   },
 ]
+
+// The galleries run wider than the text: edge to edge on mobile, and 960px
+// (128px past each side of the 704px column) on desktop, narrowing with the
+// viewport so they keep a 32px margin.
+const galleryBleed = "-mx-4 md:mx-[calc(50%-min(480px,50vw-32px))]"
 ---
 
 <Layout
@@ -67,28 +221,74 @@ const projects = [
   description="When I am not working at my day job, you will find me exploring new technology or design and working on some side projects. This is a list of the things I am working on at the moment."
   path="/work"
 >
-  <main class="space-y-12 py-4 lg:py-8">
-    <section>
-      <Heading as="h1">My work</Heading>
-      <Paragraph>
-        By day, I'm a Senior Software Engineer at Buffer. After hours, I'm
-        building out{" "}
-        <Link href="https://aheenam.com" target="_blank">
-          Aheenam
-        </Link>
-        , a studio for the ideas I can't leave alone — the projects below are
-        what I am currently working on or what landed.
-      </Paragraph>
-    </section>
+  <main class="pt-10 pb-4 md:pt-20 lg:pb-8">
+    <h1 class="sr-only">Work</h1>
+    <Paragraph>
+      After hours, I build things at{" "}
+      <Link href="https://aheenam.com" target="_blank">Aheenam</Link>, a studio
+      for the ideas I can't leave alone. Most of them are small, focused apps
+      for macOS, iOS and the web. Some have shipped, and others are still
+      taking shape.
+    </Paragraph>
 
-    <section>
-      <ul class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2">
-        {projects.map((project) => (
-          <li>
-            <ProjectCard {...project} />
-          </li>
-        ))}
-      </ul>
-    </section>
+    <div class="mt-10 space-y-20 md:mt-24 md:space-y-28">
+      {
+        studies.map((study) => (
+          <section id={study.id} class="scroll-mt-24 space-y-6 md:space-y-8">
+            <div>
+              <h2 class="text-base font-semibold text-neutral-950 antialiased dark:text-white">
+                {study.name}
+              </h2>
+              <p class="mt-0.5 text-sm text-neutral-500 antialiased dark:text-neutral-400">
+                {study.meta}
+              </p>
+              <div class="mt-4 flex flex-col gap-3">
+                {study.paragraphs.map((paragraph) => (
+                  <Paragraph class="mb-0">{paragraph}</Paragraph>
+                ))}
+                <Paragraph class="mb-0">
+                  {study.links.map((link, index) => (
+                    <>
+                      {index > 0 && <span class="mx-2">·</span>}
+                      <Link href={link.href} target="_blank">
+                        {link.label}
+                      </Link>
+                    </>
+                  ))}
+                </Paragraph>
+              </div>
+            </div>
+
+            <div class:list={[galleryBleed, "space-y-6"]}>
+              <StudyFigure {...study.hero} size="hero" />
+              {study.details && (
+                <div class="grid gap-5 md:grid-cols-2 md:gap-4">
+                  {study.details.map((figure) => (
+                    <StudyFigure {...figure} size="detail" />
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        ))
+      }
+
+      <section>
+        <Heading as="h2" level="small">Smaller things</Heading>
+        <ul class="mt-3 border-t border-neutral-200 dark:border-neutral-800">
+          {
+            smallerThings.map((thing) => (
+              <RuledRow
+                href={thing.href}
+                target="_blank"
+                title={thing.name}
+                meta={thing.description}
+                external
+              />
+            ))
+          }
+        </ul>
+      </section>
+    </div>
   </main>
 </Layout>
