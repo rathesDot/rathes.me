@@ -191,7 +191,14 @@ const books = getCurrentlyReading()
         </Link>
       </header>
       <div>
-        <div class="flex flex-nowrap items-start gap-1 overflow-x-auto pb-2">
+        {/*
+          On mobile the row scrolls sideways and runs past the right edge of the
+          column; the spacer after the last photo stops it with the column's
+          16px padding at the end of the scroll (4px gap + 12px spacer).
+        */}
+        <div
+          class="-mx-4 flex flex-nowrap items-start gap-1 overflow-x-auto pb-2 pl-4 after:block after:w-3 after:shrink-0 after:content-[''] md:mx-0 md:pl-0 md:after:hidden"
+        >
           <div class="flex-none">
             <Image
               src={CoaldropYards1}
