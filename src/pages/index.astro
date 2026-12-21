@@ -1,10 +1,10 @@
 ---
 import { Image } from "astro:assets"
-import { Icon } from "astro-icon/components"
 
 import Layout from "@/layouts/Layout.astro"
 
 import Card from "@/components/Card.astro"
+import ExternalText from "@/components/ExternalText.astro"
 import Heading, { heading } from "@/components/Heading.astro"
 import Link from "@/components/Link.astro"
 import SiteSchema from "@/components/SiteSchema.astro"
@@ -137,15 +137,10 @@ const cardStyles =
                   lang={post.lang}
                   class="transition-opacity duration-200"
                 >
-                  {post.title}
-                  {post.external && (
-                    <>
-                      {" "}
-                      <Icon
-                        name="heroicons:arrow-up-right-16-solid"
-                        class="inline size-4"
-                      />
-                    </>
+                  {post.external ? (
+                    <ExternalText>{post.title}</ExternalText>
+                  ) : (
+                    post.title
                   )}
                 </ListLink>
               </div>

@@ -1,6 +1,8 @@
 ---
 import { Icon } from "astro-icon/components"
 
+import ExternalText from "@/components/ExternalText.astro"
+
 import Layout from "@/layouts/Layout.astro"
 import Search from "@/patterns/Search.astro"
 
@@ -103,14 +105,11 @@ const summaryStyles = heading({
                       <ListLink
                         href={post.link}
                         lang={post.lang}
-                        class="flex items-center gap-1"
                       >
-                        {post.title}
-                        {post.external && (
-                          <Icon
-                            name="heroicons:arrow-up-right-16-solid"
-                            class="inline size-5 text-neutral-400"
-                          />
+                        {post.external ? (
+                          <ExternalText>{post.title}</ExternalText>
+                        ) : (
+                          post.title
                         )}
                       </ListLink>
                     </ListEntry>

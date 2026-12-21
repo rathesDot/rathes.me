@@ -1,9 +1,9 @@
 ---
-import { Icon } from "astro-icon/components"
-
-import { cva, cx, type VariantProps } from "@/src/cva.config"
+import { cva, type VariantProps } from "@/src/cva.config"
 
 import { getBlogImage } from "@/services/blogImages"
+
+import ExternalText from "./ExternalText.astro"
 
 export const link = cva({
   base: "text-current antialiased transition-colors dark:text-neutral-300 dark:hover:text-white",
@@ -33,27 +33,22 @@ const { underlined, class: className, href, target, ...props } = Astro.props
 // Posts sometimes link to a blog image directly by its old public path.
 const resolvedHref = getBlogImage(href)?.src ?? href
 const isExternal = target === "_blank"
-const isUnderlined = underlined ?? true
 ---
 
 <a
   class={link({
     underlined,
-    className: cx(className, isExternal && "whitespace-nowrap"),
+    className,
   })}
   href={resolvedHref}
   target={target}
   {...props}
 >
-  <slot />
-  {isExternal && (
-    <Icon
-      name="heroicons:arrow-up-right-16-solid"
-      aria-hidden="true"
-      class={cx(
-        "inline size-[0.95em] align-middle opacity-40",
-        isUnderlined && "underline"
-      )}
-    />
+  {isExternal ? (
+    <ExternalText>
+      <slot />
+    </ExternalText>
+  ) : (
+    <slot />
   )}
 </a>

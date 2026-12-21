@@ -1,0 +1,23 @@
+---
+import { cx } from "@/src/cva.config"
+
+type Props = {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+{/*
+  The "↗" that marks a link leaving the site. It follows the text after a thin
+  space, a word joiner and a no-break space, as in Sketch, so it never starts a
+  line on its own. It is inline-block so the link's underline doesn't run
+  through it.
+*/}
+<span
+  aria-hidden="true"
+  class={cx(
+    "inline-block text-neutral-400 no-underline dark:text-neutral-500",
+    className
+  )}>&#8201;&#8288;&nbsp;↗</span
+>
