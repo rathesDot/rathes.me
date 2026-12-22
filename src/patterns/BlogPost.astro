@@ -104,23 +104,20 @@ const machineDate = data.date.toISOString().slice(0, 10)
     />
     {/* The list is English, whatever the post's language. */}
     <BackLink href="/writing" label="Writing" lang="en" />
-    <header class="mb-4 max-w-[52ch] space-y-1">
+    <header class="mb-8 max-w-[52ch] space-y-1 md:mb-10">
       <Heading as="h1" class="mb-1">
         {data.title}
       </Heading>
-      <div class="flex items-center gap-2">
-        <time
-          class="text-sm text-neutral-500 antialiased"
-          datetime={machineDate}
-        >
-          {readableDate}
-        </time>
-        <span class="text-sm text-neutral-500 antialiased">/</span>
-        <span class="text-sm text-neutral-500 antialiased">{AUTHOR_NAME}</span>
-      </div>
+      {/* The author stays in the meta tags and structured data. */}
+      <time
+        class="block text-sm text-neutral-500 antialiased"
+        datetime={machineDate}
+      >
+        {readableDate}
+      </time>
     </header>
     {cover && (
-      <figure class="my-4">
+      <figure class="mb-4">
         <div class="relative aspect-3/2">
           <Image
             src={cover}
