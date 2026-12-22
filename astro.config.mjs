@@ -13,28 +13,38 @@ export default defineConfig({
   build: {
     format: "file",
   },
-  // Inter ships with the site instead of coming from fonts.googleapis.com, so
-  // no third-party stylesheet sits in front of the first paint. The file comes
-  // from the @fontsource-variable/inter package, which keeps the build offline
-  // and reproducible, and it is the same variable font Google served: all four
-  // weights the site uses come out of one request. Only the latin subset is
-  // declared -- nothing in the content reaches into latin-ext, and the glyphs
-  // that go past both (Tamil, hiragana, box drawing) fall back to a system
-  // font either way.
+  // IBM Plex Sans ships with the site instead of coming from
+  // fonts.googleapis.com, so no third-party stylesheet sits in front of the
+  // first paint. The file comes from the @fontsource-variable/ibm-plex-sans
+  // package, which keeps the build offline and reproducible, and the variable
+  // font serves every weight the site uses from one request. Only the latin
+  // subset is declared -- nothing in the content reaches into latin-ext, and
+  // the glyphs that go past both (Tamil, hiragana, box drawing) fall back to a
+  // system font either way. The arrows are the exception, see below.
   fonts: [
     {
-      name: "Inter Variable",
-      cssVariable: "--font-inter",
+      name: "IBM Plex Sans Variable",
+      cssVariable: "--font-plex",
       provider: fontProviders.local(),
       display: "swap",
       options: {
         variants: [
           {
-            weight: "100 900",
+            weight: "100 700",
             style: "normal",
             src: [
-              "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+              "@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2",
             ],
+          },
+          // Fontsource's subsets leave out the arrows block, so ← and ↗ come
+          // from a tiny arrows-only subset of the same font (see
+          // src/assets/fonts/README.md). Its unicode-range means browsers only
+          // fetch it on pages that show an arrow.
+          {
+            weight: "100 700",
+            style: "normal",
+            unicodeRange: ["U+2190-2199"],
+            src: ["./src/assets/fonts/ibm-plex-sans-arrows-wght-normal.woff2"],
           },
         ],
       },

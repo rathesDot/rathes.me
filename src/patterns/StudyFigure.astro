@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets"
+import type { ImageMetadata } from "astro"
+
+type Props = {
+  caption: string
+  kind?: "cover" | "inset" | "phones"
+  images: { src: ImageMetadata; alt: string }[]
+  // A hero spans the gallery; a detail is one cell of its two-column grid.
+  size: "hero" | "detail"
+}
+
+const { caption, kind = "cover", images, size } = Astro.props
+
+const sizes =
+  size === "hero"
+    ? "(min-width: 768px) 960px, 100vw"
+    : "(min-width: 768px) 472px, 100vw"
+const widths = size === "hero" ? [375, 750, 960, 1920] : [375, 472, 750, 944]
+---
+
+<figure>
+  {kind === "cover" && (
+    <Image
+      src={images[0].src}
+      alt={images[0].alt}
+      widths={widths}
+      sizes={sizes}
+      class="aspect-[16/10] w-full object-cover"
+    />
+  )}
+  {kind === "inset" && (
+    <div class="flex aspect-[16/10] items-center justify-center bg-neutral-100 dark:bg-neutral-900">
+      <Image
+        src={images[0].src}
+        alt={images[0].alt}
+        widths={[167, 211, 334, 422]}
+        sizes="(min-width: 768px) 211px, 167px"
+        class="h-[80.7%] w-auto"
+      />
+    </div>
+  )}
+  {kind === "phones" && (
+    <div class="flex aspect-[16/10] items-center justify-center gap-[2.9%] bg-neutral-100 md:gap-[4%] dark:bg-neutral-900">
+      {images.map((image) => (
+        <Image
+          src={image.src}
+          alt={image.alt}
+          widths={[78, 156, 182, 364]}
+          sizes="(min-width: 768px) 182px, 21vw"
+          class="h-auto w-[20.8%] rounded-[5px] shadow-[0_1px_2px_rgb(0_0_0/0.12)] md:w-[19%] md:rounded-[11px]"
+        />
+      ))}
+    </div>
+  )}
+  <figcaption class="mt-2 px-4 text-xs text-neutral-500 antialiased md:px-0 dark:text-neutral-400">
+    {caption}
+  </figcaption>
+</figure>

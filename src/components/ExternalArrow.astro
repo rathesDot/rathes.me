@@ -1,0 +1,28 @@
+---
+import { cx } from "@/src/cva.config"
+
+type Props = {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+{/*
+  The "↗" that marks a link leaving the site. It follows the text after a thin
+  space, a word joiner and a no-break space, as in Sketch, so it never starts a
+  line on its own. The two spaces are set at 0.8125em and the arrow at the
+  link's own size, also as in Sketch. Its colour is Sketch's exact #a3a3a3,
+  a touch lighter than Tailwind's neutral-400 (#a1a1a1). It is inline-block
+  so the link's underline doesn't run through the spaces or the arrow.
+*/}
+<span
+  aria-hidden="true"
+  class={cx(
+    "inline-block text-[#a3a3a3] no-underline dark:text-neutral-500",
+    className
+  )}
+>
+  <span class="text-[0.8125em] leading-none">{"\u2009\u2060\u00a0"}</span>
+  {"↗"}
+</span>

@@ -1,5 +1,5 @@
 ---
-import { Icon } from "astro-icon/components"
+import ExternalText from "@/components/ExternalText.astro"
 
 import ListItem from "@/components/list/Item.astro"
 import ListSubtitle from "@/components/list/Subtitle.astro"
@@ -24,12 +24,10 @@ const rated = !!book.rating
     </a>
   ) : (
     <a class="block w-full text-left" href={book.url}>
-      <span class="flex items-center gap-1">
-        {book.title}
-        <Icon
-          name="heroicons:arrow-up-right-16-solid"
-          class="hidden size-5 text-neutral-400 sm:inline"
-        />
+      <span class="block">
+        <ExternalText arrowClass="hidden sm:inline-block">
+          {book.title}
+        </ExternalText>
       </span>
       <ListSubtitle>by {book.author}</ListSubtitle>
     </a>

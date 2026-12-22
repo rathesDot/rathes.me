@@ -1,5 +1,5 @@
 ---
-import { Font } from "astro:assets"
+import { Font, fontData } from "astro:assets"
 
 import {
   DEFAULT_SOCIAL_IMAGE,
@@ -53,13 +53,27 @@ const description =
   ownDescription === null ? undefined : (ownDescription ?? DEFAULT_DESCRIPTION)
 
 const canonicalUrl = `${SITE_URL}${path}`
+
+// Only the latin file is preloaded. The arrows-only file (the second variant
+// in astro.config.mjs) is left to its unicode-range, so pages without an arrow
+// never fetch it. fontData lists the variants in config order.
+const latinFontUrl = fontData["--font-plex"]?.[0]?.src[0]?.url
 ---
 
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-plex" />
+    {latinFontUrl && (
+      <link
+        rel="preload"
+        href={latinFontUrl}
+        as="font"
+        type="font/woff2"
+        crossorigin
+      />
+    )}
 
     <title>{documentTitle ?? `${title} — Rathes Sachchithananthan`}</title>
     {description && <meta name="description" content={description} />}
@@ -125,7 +139,7 @@ const canonicalUrl = `${SITE_URL}${path}`
     {description && <meta name="twitter:description" content={description} />}
     <meta name="twitter:image" content={image.url} />
   </head>
-  <body class="bg-white font-sans text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
+  <body class="bg-neutral-50 font-sans text-neutral-950 antialiased dark:bg-neutral-950 dark:text-neutral-50">
     <slot />
   </body>
 </html>

@@ -1,0 +1,41 @@
+---
+import ExternalText from "@/components/ExternalText.astro"
+
+type Props = {
+  href: string
+  title: string
+  // The secondary text: on the right on desktop, under the title on mobile.
+  meta: string
+  // Set when the meta text is a date, for its <time> element.
+  datetime?: string
+  // Shows the external "↗" after the title.
+  external?: boolean
+  target?: string
+  lang?: string
+  "data-post"?: string
+}
+
+const { href, title, meta, datetime, external, target, lang, ...props } =
+  Astro.props
+const Meta = datetime ? "time" : "span"
+---
+
+<li class="border-b border-neutral-200 dark:border-neutral-800" {...props}>
+  <a
+    href={href}
+    lang={lang}
+    target={target}
+    rel={target === "_blank" ? "noopener noreferrer" : undefined}
+    class="flex flex-col gap-1 pt-2 pb-2 antialiased transition-opacity duration-200 md:flex-row md:items-start md:justify-between md:gap-4 md:pt-[15px] md:pb-[17px]"
+  >
+    <span class="text-sm font-semibold text-neutral-950 dark:text-neutral-50">
+      {external ? <ExternalText>{title}</ExternalText> : title}
+    </span>
+    <Meta
+      datetime={datetime}
+      class="shrink-0 text-xs text-neutral-600 md:pt-0.5 dark:text-neutral-400"
+    >
+      {meta}
+    </Meta>
+  </a>
+</li>

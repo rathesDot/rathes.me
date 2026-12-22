@@ -1,0 +1,391 @@
+---
+import { Icon } from "astro-icon/components"
+
+import Layout from "@/layouts/Layout.astro"
+
+import BackLink from "@/components/BackLink.astro"
+import ExternalText from "@/components/ExternalText.astro"
+import Heading, { heading } from "@/components/Heading.astro"
+import Link from "@/components/Link.astro"
+import Logo from "@/components/Logo.astro"
+import Paragraph from "@/components/Paragraph.astro"
+import ListContainer from "@/components/list/Container.astro"
+
+import BookListItem from "@/patterns/BookListItem.astro"
+import PostRow from "@/patterns/PostRow.astro"
+import WorkTile from "@/patterns/WorkTile.astro"
+
+import { getAllBlogPosts, getLatestBlogposts } from "@/services/blog"
+import { getAllBooks } from "@/services/books"
+
+import OffsetImage from "@/assets/home/offset.png"
+
+// Everything below renders the site's real components and classes, so this
+// page changes when the design does.
+
+const posts = await getLatestBlogposts(3)
+const [latestGroup, previousGroup] = (await getAllBlogPosts()).filter(
+  ([, posts]) => posts.length
+)
+
+const bookTitles = [
+  "Project Hail Mary",
+  "Die Auferstehung",
+  "Rødstrupe, The Redbreast (Harry Hole 3)",
+]
+const allBooks = getAllBooks()
+const books = bookTitles.flatMap(
+  (title) => allBooks.find((book) => book.title === title) ?? []
+)
+
+const logoSizes = [48, 36, 24, 20, 16]
+
+// The classes are written out in full so Tailwind generates them.
+const colours = [
+  { name: "Neutral/50 · Page", hex: "#fafafa", swatch: "bg-neutral-50" },
+  { name: "Neutral/White · Surfaces", hex: "#ffffff", swatch: "bg-white" },
+  { name: "Neutral/100 · Tiles", hex: "#f5f5f5", swatch: "bg-neutral-100" },
+  { name: "Neutral/200 · Lines", hex: "#e5e5e5", swatch: "bg-neutral-200" },
+  { name: "Neutral/400 · Faint", hex: "#a1a1a1", swatch: "bg-neutral-400" },
+  { name: "Neutral/500 · Muted", hex: "#737373", swatch: "bg-neutral-500" },
+  { name: "Neutral/600 · Sub", hex: "#525252", swatch: "bg-neutral-600" },
+  { name: "Neutral/900 · Body", hex: "#171717", swatch: "bg-neutral-900" },
+  { name: "Neutral/950 · Ink", hex: "#0a0a0a", swatch: "bg-neutral-950" },
+]
+
+const navSpecimen = [
+  { href: "/about", label: "About" },
+  { href: "/work", label: "Work" },
+  { href: "/writing", label: "Writing", current: true },
+  { href: "/reading", label: "Reading" },
+  { href: "/photography", label: "Photos" },
+  { href: "https://aheenam.com", label: "Studio", external: true },
+]
+
+const summaryStyles = heading({
+  level: "small",
+  className:
+    "flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden",
+})
+
+const sectionHeading = heading({ level: "small", className: "mb-3" })
+const caption =
+  "mt-1 text-xs text-neutral-500 antialiased dark:text-neutral-400"
+const navText =
+  "text-xs font-medium text-neutral-600 antialiased dark:text-neutral-400"
+---
+
+<Layout
+  title="Design"
+  description="The design language behind rathes.me: logo, type, colour, layout and the components I build the site from."
+  path="/design"
+>
+  <main class="pt-10 pb-8 md:pt-20 md:pb-12">
+    <h1 class="sr-only">Design</h1>
+    <Paragraph>
+      This is how I design this site: a quiet, neutral system built on one
+      typeface, a handful of greys and plenty of space. It's a living page, so
+      everything below uses the same pieces as the rest of the site.
+    </Paragraph>
+
+    <section class="mt-16">
+      <h2 class={sectionHeading}>Logo</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="flex h-32 items-center justify-center gap-6 bg-neutral-100 text-neutral-900 dark:bg-neutral-900 dark:text-neutral-50">
+          {logoSizes.map((size) => (
+            <Logo size={size} />
+          ))}
+        </div>
+        <div class="flex h-32 items-center justify-center gap-6 bg-neutral-950 text-neutral-50 dark:ring-1 dark:ring-neutral-800 dark:ring-inset">
+          {logoSizes.map((size) => (
+            <Logo size={size} />
+          ))}
+        </div>
+      </div>
+      <p class="mt-2 text-xs text-neutral-500 antialiased dark:text-neutral-400">
+        Ringed mark at 48, 36 and 24px. Filled mark at 20 and 16px.
+      </p>
+      <div class="mt-6">
+        <Paragraph class="mb-3">
+          I use the ringed mark above 20px, and the filled mark at 20px and
+          below, like in the nav and the favicon.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          I leave clear space around the mark of at least a quarter of its
+          width.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          I don't put the ring on the small mark, I don't use a stroked mark at
+          small sizes, and I only use ink or inverse.
+        </Paragraph>
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Type</h2>
+      <div class="space-y-6">
+        <div>
+          <p class={heading({ level: "h1", className: "mb-0" })}>
+            IBM Plex Sans
+          </p>
+          <p class={caption}>One typeface, in regular, medium and semibold</p>
+        </div>
+        <div>
+          <p class={heading({ level: "h1", className: "mb-0" })}>Page title</p>
+          <p class={caption}>Page title · 24/30 semibold</p>
+        </div>
+        <div>
+          <p class={heading({ level: "h2" })}>Section heading</p>
+          <p class={caption}>Section heading · 18/28 semibold</p>
+        </div>
+        <div>
+          <p class={heading({ level: "small" })}>Small heading</p>
+          <p class={caption}>Small heading · 14/20 semibold · Neutral/600</p>
+        </div>
+        <div>
+          <Paragraph class="mb-0">
+            I write body text at a comfortable size with plenty of line height,
+            so it is easy to read.
+          </Paragraph>
+          <p class={caption}>Body · 16/28 regular · Neutral/900</p>
+        </div>
+        <div>
+          <p class="text-sm text-neutral-500 antialiased dark:text-neutral-400">
+            macOS app · Shipped
+          </p>
+          <p class={caption}>Meta · 14/20 regular · Neutral/500</p>
+        </div>
+        <div>
+          <p class:list={[navText, "flex gap-3.5"]}>
+            <span>About</span>
+            <span>Work</span>
+            <span>Writing</span>
+          </p>
+          <p class={caption}>Nav · 12/16 medium · Neutral/600</p>
+        </div>
+        <div>
+          <p class="text-xs text-neutral-600 antialiased dark:text-neutral-400">
+            16 Dec
+          </p>
+          <p class={caption}>Row meta · 12/16 regular · Neutral/600</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Colour</h2>
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3">
+        {colours.map((colour) => (
+          <li>
+            <span
+              class:list={[
+                "block h-14 border border-neutral-200 dark:border-neutral-800",
+                colour.swatch,
+              ]}
+            />
+            <span class="mt-2 block text-sm text-neutral-900 antialiased dark:text-neutral-100">
+              {colour.name}
+            </span>
+            <span class="block text-xs text-neutral-500 antialiased dark:text-neutral-400">
+              {colour.hex}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Layout</h2>
+      <div
+        class="relative h-[220px] bg-white ring-1 ring-neutral-200 ring-inset text-xs text-neutral-500 antialiased md:h-[180px] dark:bg-neutral-900 dark:ring-neutral-800 dark:text-neutral-400"
+        aria-hidden="true"
+      >
+        <p class="absolute top-3 left-3">
+          <span class="md:hidden">Frame · 375 · 16px gutters</span>
+          <span class="hidden md:inline">Frame · 1280</span>
+        </p>
+        <p class="absolute inset-y-0 left-0 hidden w-[22.5%] items-center justify-center md:flex">
+          288
+        </p>
+        <p class="absolute inset-y-0 right-0 hidden w-[22.5%] items-center justify-center md:flex">
+          288
+        </p>
+        <p class="absolute top-10 bottom-6 left-[4.27%] flex w-[91.47%] items-center justify-center bg-neutral-100 ring-1 ring-neutral-200 ring-inset md:left-[22.5%] md:w-[55%] dark:bg-neutral-800 dark:ring-neutral-700">
+          <span class="md:hidden">Column · 343</span>
+          <span class="hidden md:inline">Column · 704</span>
+        </p>
+      </div>
+      <div class="mt-6 md:hidden">
+        <Paragraph class="mb-3">
+          On mobile, text keeps a 16px gutter on both sides.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          Sections sit 48px apart, and images can run edge to edge.
+        </Paragraph>
+      </div>
+      <div class="mt-6 hidden md:block">
+        <Paragraph class="mb-3">
+          Text sits in one 704px column at x 288 in a 1280px frame.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          Sections sit 48px apart, and galleries can step out to 960px.
+        </Paragraph>
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Images</h2>
+      <WorkTile
+        href="/work#offset"
+        image={OffsetImage}
+        name="Offset"
+        description="Menubar app to manage timezones"
+        alt="Offset's menu, listing colleagues and their local times"
+        sizes="(min-width: 768px) 704px, 100vw"
+      />
+      <div class="mt-6">
+        <Paragraph class="mb-3">
+          Project images are 16:10 with square corners, and a one-line caption:
+          the name in body colour, the description muted.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          Photos sit in two 344px columns with a 16px gap on desktop, and run
+          edge to edge on mobile.
+        </Paragraph>
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Links</h2>
+      <div>
+        <Paragraph class="mb-6">
+          I underline inline links, like this one to{" "}
+          <Link href="/writing">{"my writing"}</Link>
+          {"."}
+        </Paragraph>
+        <Paragraph class="mb-6 last-of-type:mb-6">
+          External links get a small arrow, like{" "}
+          <Link href="https://aheenam.com" target="_blank">
+            {"Aheenam"}
+          </Link>
+          {"."}
+        </Paragraph>
+        <BackLink href="/writing" label="Writing" class="mb-0 md:mb-0" />
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Navigation</h2>
+      <ul class="flex flex-wrap gap-x-4 gap-y-2 md:gap-x-6" data-nav-specimen>
+        {navSpecimen.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
+              class:list={[
+                navText,
+                "block transition-[color,opacity] hover:text-neutral-950 dark:hover:text-neutral-100",
+                item.current && "text-neutral-950 dark:text-neutral-50",
+              ]}
+            >
+              {item.external ? (
+                <ExternalText>{item.label}</ExternalText>
+              ) : (
+                item.label
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Paragraph class="mt-6 mb-0">
+        The current section is ink (#0a0a0a), and the others are Neutral/600
+        (#525252). Hovering a link dims the others.
+      </Paragraph>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Lists</h2>
+      <ul class="hover-list">
+        {posts.map((post) => (
+          <PostRow post={post} />
+        ))}
+      </ul>
+      <Paragraph class="mt-6 mb-0">
+        Rows are ruled with a 1px line. Hovering a row fades the others to 40%.
+      </Paragraph>
+      <ListContainer class="hover-list space-y-3 not-first:mt-6 not-first:mb-0">
+        {books.map((book) => (
+          <BookListItem book={book} />
+        ))}
+      </ListContainer>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Collapsibles</h2>
+      <div class="space-y-6">
+        {[latestGroup, previousGroup].map(
+          (group, index) =>
+            group && (
+              <details class="group block" open={index === 0}>
+                <summary class={summaryStyles}>
+                  <Icon
+                    name="heroicons:chevron-right-16-solid"
+                    class="size-4 group-open:hidden"
+                  />
+                  <Icon
+                    name="heroicons:chevron-down-16-solid"
+                    class="hidden size-4 group-open:block"
+                  />
+                  {group[0]}
+                </summary>
+                <ul class="hover-list mt-4 pl-5">
+                  {group[1].slice(0, 2).map((post) => (
+                    <PostRow post={post} />
+                  ))}
+                </ul>
+              </details>
+            )
+        )}
+      </div>
+      <Paragraph class="mt-6 mb-0">
+        Only the latest year starts open. Groups open and close with a 200ms
+        height change and a fade, and switch instantly with reduced motion.
+      </Paragraph>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Footer</h2>
+      <Paragraph class="mb-3">
+        I balance the footer line, so “Say hi!” never ends up alone on its own
+        line.
+      </Paragraph>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Motion</h2>
+      <div>
+        <Paragraph class="mb-3">I keep motion subtle and short.</Paragraph>
+        <Paragraph class="mb-3">
+          I only animate when it explains a change, like opening a group.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          With reduced motion on, everything changes instantly.
+        </Paragraph>
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Voice</h2>
+      <div>
+        <Paragraph class="mb-3">I write in the first person.</Paragraph>
+        <Paragraph class="mb-3">
+          I keep it calm and plain, without hype.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          I say things once, in short sentences.
+        </Paragraph>
+      </div>
+    </section>
+  </main>
+</Layout>

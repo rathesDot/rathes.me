@@ -1,0 +1,24 @@
+---
+import ExternalArrow from "./ExternalArrow.astro"
+
+// Renders the slot followed by the external "↗", keeping the last word and
+// the arrow together in a nowrap span so the arrow never starts a line. When
+// the slot ends in markup rather than a plain word, the arrow is appended on
+// its own; its joiner characters still keep it on the same line.
+type Props = {
+  // Extra classes for the arrow, e.g. to hide it at some sizes.
+  arrowClass?: string
+}
+
+const { arrowClass } = Astro.props
+const html = (await Astro.slots.render("default")).replace(/\s+$/, "")
+const match = html.match(/^([\s\S]*?)([^\s<>]+)$/)
+const head = match ? match[1] : html
+const last = match ? match[2] : ""
+---
+
+<Fragment set:html={head} />
+<span class="whitespace-nowrap">
+  <Fragment set:html={last} />
+  <ExternalArrow class={arrowClass} />
+</span>

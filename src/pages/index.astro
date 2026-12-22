@@ -1,112 +1,107 @@
 ---
 import { Image } from "astro:assets"
-import { Icon } from "astro-icon/components"
 
 import Layout from "@/layouts/Layout.astro"
 
-import Card from "@/components/Card.astro"
 import Heading, { heading } from "@/components/Heading.astro"
 import Link from "@/components/Link.astro"
 import SiteSchema from "@/components/SiteSchema.astro"
 import ListRoot from "@/components/list/Root.astro"
 import ListContainer from "@/components/list/Container.astro"
 import ListItem from "@/components/list/Item.astro"
-import ListLink from "@/components/list/Link.astro"
 import ListSubtitle from "@/components/list/Subtitle.astro"
 
 import { getLatestBlogposts } from "@/services/blog"
 import { getCurrentlyReading } from "@/services/books"
 
+import PostRow from "@/patterns/PostRow.astro"
+import Intro from "@/patterns/Intro.astro"
+import WorkTile from "@/patterns/WorkTile.astro"
+
+import OffsetImage from "@/assets/home/offset.png"
+import AisleZeroImage from "@/assets/home/aisle-zero.png"
+import LearnTamilImage from "@/assets/home/learn-tamil.png"
 import CoaldropYards1 from "@/assets/photos/202509_coaldrop_yards_1.jpg"
 import CoaldropYards2 from "@/assets/photos/202509_coaldrop_yards_2.jpg"
 import CoaldropYards3 from "@/assets/photos/202509_coaldrop_yards_3.jpg"
-import Paragraph from "../components/Paragraph.astro"
+
+const featured = {
+  href: "/work#offset",
+  image: OffsetImage,
+  name: "Offset",
+  description: "Menubar app to manage timezones",
+  alt: "Offset's menu open from the macOS menu bar, listing colleagues and their local times over a glowing globe",
+}
+
+const more = [
+  {
+    href: "/work#aisle-zero",
+    image: AisleZeroImage,
+    name: "Aisle Zero",
+    description: "Grocery list that learns your store",
+    alt: "The Aisle Zero app icon on a beige background",
+  },
+  {
+    href: "/work#learn-tamil-online",
+    image: LearnTamilImage,
+    name: "Learn Tamil Online",
+    description: "Platform to practise Tamil",
+    alt: "Two pages of Learn Tamil Online: the home page and the Tamil script table",
+  },
+]
+
+const introLinks = [
+  { href: "https://bsky.app/profile/rathes.me", label: "Bluesky" },
+  { href: "https://instagram.com/tamizhographer", label: "Instagram" },
+  { href: "https://github.com/rathesDot", label: "GitHub" },
+  { href: "/links", label: "All links" },
+]
 
 const posts = await getLatestBlogposts()
 const books = getCurrentlyReading()
-
-const cardStyles =
-  "flex items-center justify-between hover:bg-neutral-100 hover:border-neutral-100 dark:hover:bg-neutral-900/70 dark:hover:border-neutral-900/70 transition-colors"
 ---
 
 <Layout
+  introLogo
   title="Rathes Sachchithananthan"
   documentTitle="Rathes Sachchithananthan"
   path="/"
 >
   <main class="space-y-12">
     <SiteSchema />
-    <section class="pt-8">
-      <Heading as="h1" class="max-w-[32ch]">
-        Hey, I'm Rathes Sachchithananthan!
-        <span class="block text-neutral-400">Engineer, Maker & Founder.</span>
-      </Heading>
-      <Paragraph>
-        I live with my wonderful wife and son in{" "}
+    <section class="pt-9 md:pt-14">
+      <h1 class="sr-only">Rathes Sachchithananthan</h1>
+      <Intro links={introLinks}>
+        I'm Rathes Sachchithananthan, a software engineer at{" "}
+        <Link href="https://www.buffer.com/">Buffer</Link>, a founder at heart,
+        and a diaspora Tamil living with my family in{" "}
         <Link href="https://maps.app.goo.gl/EtXN9kDEX3PuJy9P8">
-          a small town in Germany
+          {"a small town in Germany"}
         </Link>
-        . Interested in fitness, languages, books & cooking.
-      </Paragraph>
-      <Paragraph>
-        Currently, I work as a senior software engineer at{" "}
-        <Link href="https://www.buffer.com/" target="_blank">
-          Buffer
-        </Link>{" "}
-        building tools to help small businesses get off the ground and grow.
-      </Paragraph>
-      <Paragraph>
-        Follow me on <Link href="/links">Blueksy, Instagram and more</Link>.
-      </Paragraph>
+        {"."}
+      </Intro>
     </section>
 
-    <section class="py-4">
-      <header class="mb-2 flex items-center">
-        <Heading as="h2" level="small">
-          Current projects
-        </Heading>
-        <span class="px-2">&middot;</span>
-        <Link
-          class={heading({
-            level: "small",
-            class:
-              "text-neutral-400 hover:text-neutral-600 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors duration-300",
-          })}
-          href="/work"
-          underlined={false}
-        >
-          See more
-        </Link>
-      </header>
-      <ul class="space-y-2">
-        <li>
-          <Card
-            href="https://aheenam.com/apps/aisle-zero"
-            target="_blank"
-            class={cardStyles}
+    <section aria-labelledby="work-heading" class="md:pt-6">
+      <h2 id="work-heading" class="sr-only">
+        Work
+      </h2>
+      <div class="space-y-8">
+        <WorkTile {...featured} sizes="(min-width: 768px) 704px, 100vw" />
+        <div class="grid gap-8 md:grid-cols-2 md:gap-4">
+          {more.map((project) => (
+            <WorkTile {...project} sizes="(min-width: 768px) 344px, 100vw" />
+          ))}
+        </div>
+        <div class="text-sm md:py-4 md:text-center">
+          <a
+            href="/work"
+            class="font-semibold text-neutral-400 antialiased transition-colors hover:text-neutral-600 dark:hover:text-neutral-100"
           >
-            Aisle Zero
-          </Card>
-        </li>
-        <li>
-          <Card
-            href="https://learn-tamil.com/"
-            target="_blank"
-            class={cardStyles}
-          >
-            Learn Tamil Online
-          </Card>
-        </li>
-        <li>
-          <Card
-            href="https://aheenam.com/apps/offset"
-            target="_blank"
-            class={cardStyles}
-          >
-            Offset
-          </Card>
-        </li>
-      </ul>
+            All projects
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="py-4">
@@ -127,32 +122,11 @@ const cardStyles =
           Read more
         </Link>
       </header>
-      <ListRoot>
-        <ListContainer class="home-blog-list">
-          {posts.map((post) => (
-            <ListItem>
-              <div class="max-w-[52ch]">
-                <ListLink
-                  href={post.link}
-                  lang={post.lang}
-                  class="transition-opacity duration-200"
-                >
-                  {post.title}
-                  {post.external && (
-                    <>
-                      {" "}
-                      <Icon
-                        name="heroicons:arrow-up-right-16-solid"
-                        class="inline size-4"
-                      />
-                    </>
-                  )}
-                </ListLink>
-              </div>
-            </ListItem>
-          ))}
-        </ListContainer>
-      </ListRoot>
+      <ul class="hover-list">
+        {posts.map((post) => (
+          <PostRow post={post} />
+        ))}
+      </ul>
     </section>
 
     <section class="py-4">
@@ -206,7 +180,12 @@ const cardStyles =
         </Link>
       </header>
       <div>
-        <div class="flex flex-nowrap items-start gap-1 overflow-x-auto pb-2">
+        {/*
+          On mobile the row scrolls sideways and runs past the right edge of the
+          column; the spacer after the last photo stops it with the column's
+          16px padding at the end of the scroll (4px gap + 12px spacer).
+        */}
+        <div class="-mx-4 flex flex-nowrap items-start gap-1 overflow-x-auto pb-2 pl-4 after:block after:w-3 after:shrink-0 after:content-[''] md:mx-0 md:pl-0 md:after:hidden">
           <div class="flex-none">
             <Image
               src={CoaldropYards1}

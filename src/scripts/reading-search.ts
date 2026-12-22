@@ -1,4 +1,4 @@
-export {}
+import { rememberOpenDetails } from "./remember-open"
 
 const input = document.querySelector<HTMLInputElement>("#search")
 const groups = document.querySelectorAll<HTMLElement>("[data-book-group]")
@@ -20,6 +20,15 @@ const applyFilter = (term: string) => {
     // A list with nothing left in it drops out entirely, the way the
     // server-rendered version used to skip empty groups.
     group.hidden = matches === 0
+
+    // Older years start collapsed, so open every list with a match while
+    // searching and go back to the default ones when the search clears.
+    const details = group.querySelector<HTMLDetailsElement>("details")
+    if (details) {
+      details.open = query
+        ? matches > 0
+        : details.hasAttribute("data-default-open")
+    }
   })
 }
 
@@ -32,7 +41,7 @@ const syncUrl = (term: string) => {
     url.searchParams.delete("q")
   }
 
-  window.history.replaceState(null, "", url)
+  window.history.replaceState(window.history.state, "", url)
 }
 
 // Nothing renders the search term server-side anymore, so a shared ?q= link
@@ -48,3 +57,5 @@ if (input) {
 }
 
 applyFilter(initialTerm)
+
+rememberOpenDetails("[data-book-group] details")

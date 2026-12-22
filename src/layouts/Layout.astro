@@ -5,34 +5,56 @@ import BaseLayout, {
   type Props as BaseLayoutProps,
 } from "@/layouts/BaseLayout.astro"
 import Link from "@/components/Link.astro"
+import ExternalText from "@/components/ExternalText.astro"
 import Logo from "@/components/Logo.astro"
 import SayHi from "@/patterns/SayHi.astro"
 
-type Props = BaseLayoutProps
+import { cx } from "@/src/cva.config"
 
-const props = Astro.props
+type Props = BaseLayoutProps & {
+  // The page shows its own large logo at the top (the home intro). The nav
+  // logo then stays hidden until that one has scrolled away; see
+  // scripts/intro-logo.ts.
+  introLogo?: boolean
+}
+
+const { introLogo = false, ...props } = Astro.props
 
 const navItems = [
   { href: "/about", label: "About" },
   { href: "/work", label: "Work" },
-  { href: "/writing", label: "Writing" },
+  // Blog posts live under /blog but belong to the Writing section.
+  { href: "/writing", label: "Writing", sections: ["/writing", "/blog"] },
   { href: "/reading", label: "Reading" },
   { href: "/photography", label: "Photos" },
   { href: "https://aheenam.com", label: "Studio", external: true },
 ]
+
+// Static builds use the "file" format, so a page's path can end in .html.
+const path = Astro.url.pathname.replace(/(\.html|\/)$/, "")
+const isCurrent = (item: (typeof navItems)[number]) =>
+  !item.external &&
+  (item.sections ?? [item.href]).some(
+    (section) => path === section || path.startsWith(`${section}/`)
+  )
 ---
 
 <BaseLayout {...props}>
   <nav
     id="site-nav"
-    class="group peer ease sticky top-2 z-50 mx-2 max-w-2xl overflow-hidden rounded-2xl border border-neutral-900/5 bg-white/70 backdrop-blur-sm transition-colors data-open:border-transparent data-open:bg-neutral-50 sm:mx-auto md:top-4 dark:border-neutral-800/50 dark:bg-neutral-950/50 dark:data-open:bg-neutral-50/5"
+    class="group peer ease sticky top-2 z-50 mx-2 max-w-[720px] overflow-hidden rounded-2xl border border-[#141414]/5 bg-white/70 backdrop-blur-sm transition-colors data-open:border-transparent data-open:bg-white sm:mx-auto md:top-4 dark:border-neutral-800/50 dark:bg-neutral-950/50 dark:data-open:bg-neutral-50/5"
   >
     <div class="px-1.5">
       <div class="flex flex-wrap items-center justify-between md:flex-nowrap">
         <a
           href="/"
           title="Home"
-          class="block px-1 py-4 text-sm text-neutral-900 antialiased dark:text-neutral-400"
+          data-nav-logo={introLogo ? "" : undefined}
+          class={cx(
+            "block px-1 py-4 text-sm text-neutral-900 antialiased dark:text-neutral-400",
+            introLogo &&
+              "opacity-0 transition-opacity duration-200 group-data-open:opacity-100 data-shown:opacity-100"
+          )}
         >
           <Logo size={20} class="text-neutral-900 dark:text-neutral-400" />
         </a>
@@ -46,14 +68,14 @@ const navItems = [
         >
           <Icon
             name="heroicons:bars-3"
-            class="absolute inset-0 m-auto size-5 transition-all duration-200 group-data-open:rotate-90 group-data-open:opacity-0"
+            class="absolute inset-0 m-auto size-5 transition-all duration-200 group-data-open:rotate-90 group-data-open:opacity-0 motion-reduce:transition-none"
           />
           <Icon
             name="heroicons:x-mark"
-            class="absolute inset-0 m-auto size-5 -rotate-90 opacity-0 transition-all duration-200 group-data-open:rotate-0 group-data-open:opacity-100"
+            class="absolute inset-0 m-auto size-5 -rotate-90 opacity-0 transition-all duration-200 group-data-open:rotate-0 group-data-open:opacity-100 motion-reduce:transition-none"
           />
         </button>
-        <div class="grid w-full grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-in-out group-data-open:grid-rows-[1fr] md:w-auto md:grid-rows-[1fr] md:overflow-visible md:transition-none">
+        <div class="grid w-full grid-rows-[0fr] overflow-hidden opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out group-data-open:grid-rows-[1fr] group-data-open:opacity-100 motion-reduce:transition-none md:w-auto md:grid-rows-[1fr] md:overflow-visible md:opacity-100 md:transition-none">
           <ul
             id="nav-links"
             class="flex min-h-0 flex-col md:flex-row md:items-center md:pb-0"
@@ -64,14 +86,13 @@ const navItems = [
                   href={item.href}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noopener noreferrer" : undefined}
-                  class="flex items-center gap-1.5 px-1 py-2 text-xs font-medium text-neutral-600 antialiased transition-[color,opacity] hover:text-neutral-950 md:inline-flex md:px-3 md:py-4 dark:text-neutral-400 dark:hover:text-neutral-100"
+                  aria-current={isCurrent(item) ? "page" : undefined}
+                  class="flex items-center px-1 py-2 text-xs font-medium text-neutral-600 antialiased transition-[color,opacity] hover:text-neutral-950 aria-[current=page]:text-neutral-950 md:inline-flex md:px-3 md:py-4 dark:text-neutral-400 dark:hover:text-neutral-100 dark:aria-[current=page]:text-neutral-50"
                 >
-                  {item.label}
-                  {item.external && (
-                    <Icon
-                      name="heroicons:arrow-up-right-16-solid"
-                      class="size-3"
-                    />
+                  {item.external ? (
+                    <ExternalText>{item.label}</ExternalText>
+                  ) : (
+                    item.label
                   )}
                 </a>
               </li>
@@ -82,19 +103,21 @@ const navItems = [
     </div>
   </nav>
 
-  <div class="mx-auto mt-8 max-w-2xl px-4">
+  <div class="mx-auto mt-8 max-w-[720px] px-4 md:px-2">
     <slot />
   </div>
 
-  <div class="mx-auto mt-8 max-w-2xl px-4">
-    <footer class="max-w-lg space-y-12 py-8">
+  <div class="mx-auto mt-8 max-w-[720px] px-4 md:px-2">
+    <footer class="space-y-12 py-8">
       <SayHi />
       <div class="text-xs text-neutral-600 dark:text-neutral-400">
         &copy; {new Date().getFullYear()} /{" "}
-        <Link href="/links">@tamizhographer</Link>
+        <Link href="/links">@tamizhographer</Link> /{" "}
+        <Link href="/design">Design</Link>
       </div>
     </footer>
   </div>
 
   <script src="../scripts/nav-menu.ts"></script>
+  {introLogo && <script src="../scripts/intro-logo.ts" />}
 </BaseLayout>

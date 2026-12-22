@@ -20,17 +20,53 @@
 
 @theme {
   --font-sans:
-    var(--font-inter), ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    var(--font-plex), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
 @layer components {
+  /*
+    Every <details> on the site opens and closes with a short height and fade
+    transition, a little quicker than the mobile nav menu. It's pure CSS, so
+    the content stays reachable without JS, and find-in-page and scripts that
+    set "open" animate the same way. Browsers without ::details-content or
+    interpolate-size, and anyone who prefers reduced motion, get the instant
+    toggle instead.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow-y: clip;
+      transition:
+        content-visibility 200ms allow-discrete,
+        block-size 200ms ease-out,
+        opacity 200ms ease-out;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+
   @media (min-width: 768px) {
-    #nav-links:has(a:hover) a:not(:hover) {
+    /* The nav, and its specimen on /design: hovering a link dims the others. */
+    #nav-links:has(a:hover) a:not(:hover),
+    [data-nav-specimen]:has(a:hover) a:not(:hover) {
       opacity: 0.7;
     }
 
-    .home-blog-list:has(a:hover) a:not(:hover) {
+    /* Link lists: hovering one row fades the others. */
+    .hover-list a {
+      transition: opacity 200ms;
+    }
+
+    .hover-list:has(a:hover) a:not(:hover) {
       opacity: 0.4;
     }
   }

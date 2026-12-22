@@ -1,0 +1,21 @@
+---
+import RuledRow from "@/patterns/RuledRow.astro"
+
+import { formatPostDate, type Post } from "@/services/blog"
+
+type Props = {
+  post: Post
+}
+
+const { post } = Astro.props
+---
+
+<RuledRow
+  href={post.link}
+  lang={post.lang}
+  title={post.title}
+  meta={formatPostDate(post.date)}
+  datetime={post.date}
+  external={post.external}
+  data-post={`${post.title} ${post.link}`.toLowerCase()}
+/>
