@@ -135,7 +135,11 @@ const MONTHS = [
 // "16 Dec": the day and short month a post row shows next to its title. The
 // months are spelled out here rather than taken from Intl, whose en-GB
 // September is "Sept".
+// External links carry dates like "Oct 9, 2024", which Date.parse reads as
+// local midnight. They are read as UTC instead, so the row shows the date as
+// written whatever the build machine's time zone.
 export const formatPostDate = (date: string): string => {
-  const parsed = new Date(Date.parse(date))
+  const isoWithTime = /\dT\d/.test(date)
+  const parsed = new Date(Date.parse(isoWithTime ? date : `${date} UTC`))
   return `${parsed.getUTCDate()} ${MONTHS[parsed.getUTCMonth()]}`
 }
