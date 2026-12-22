@@ -68,14 +68,14 @@ const isCurrent = (item: (typeof navItems)[number]) =>
         >
           <Icon
             name="heroicons:bars-3"
-            class="absolute inset-0 m-auto size-5 transition-all duration-200 group-data-open:rotate-90 group-data-open:opacity-0"
+            class="absolute inset-0 m-auto size-5 transition-all duration-200 group-data-open:rotate-90 group-data-open:opacity-0 motion-reduce:transition-none"
           />
           <Icon
             name="heroicons:x-mark"
-            class="absolute inset-0 m-auto size-5 -rotate-90 opacity-0 transition-all duration-200 group-data-open:rotate-0 group-data-open:opacity-100"
+            class="absolute inset-0 m-auto size-5 -rotate-90 opacity-0 transition-all duration-200 group-data-open:rotate-0 group-data-open:opacity-100 motion-reduce:transition-none"
           />
         </button>
-        <div class="grid w-full grid-rows-[0fr] overflow-hidden transition-[grid-template-rows] duration-300 ease-in-out group-data-open:grid-rows-[1fr] md:w-auto md:grid-rows-[1fr] md:overflow-visible md:transition-none">
+        <div class="grid w-full grid-rows-[0fr] overflow-hidden opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out group-data-open:grid-rows-[1fr] group-data-open:opacity-100 motion-reduce:transition-none md:w-auto md:grid-rows-[1fr] md:overflow-visible md:opacity-100 md:transition-none">
           <ul
             id="nav-links"
             class="flex min-h-0 flex-col md:flex-row md:items-center md:pb-0"
