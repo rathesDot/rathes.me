@@ -55,7 +55,9 @@
   }
 
   @media (min-width: 768px) {
-    #nav-links:has(a:hover) a:not(:hover) {
+    /* The nav, and its specimen on /design: hovering a link dims the others. */
+    #nav-links:has(a:hover) a:not(:hover),
+    [data-nav-specimen]:has(a:hover) a:not(:hover) {
       opacity: 0.7;
     }
 
