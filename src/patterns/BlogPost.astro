@@ -103,9 +103,7 @@ const machineDate = data.date.toISOString().slice(0, 10)
       }}
     />
     {/* The list is English, whatever the post's language. */}
-    <div class="mb-4 flex">
-      <BackLink href="/writing" label="Writing" lang="en" />
-    </div>
+    <BackLink href="/writing" label="Writing" lang="en" />
     <header class="mb-4 max-w-[52ch] space-y-1">
       <Heading as="h1" class="mb-1">
         {data.title}

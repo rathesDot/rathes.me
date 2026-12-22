@@ -13,15 +13,18 @@ const { href, label, ...props } = Astro.props
   A quiet "← Section" link above a detail page's title. It is a plain link,
   so it works without JS; scripts/back-link.ts upgrades it to history.back()
   when the visitor came from that list, which keeps their scroll position
-  and opened groups.
+  and opened groups. It brings its own gap to the title (32px, 40px from md)
+  so every detail page spaces it the same way.
 */}
-<a
-  href={href}
-  data-back-link
-  {...props}
-  class="inline-block rounded-sm text-sm font-medium text-neutral-500 antialiased transition-colors hover:text-neutral-950 focus-visible:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-50 dark:focus-visible:text-neutral-50 focus-visible:outline-offset-2"
->
-  <span aria-hidden="true">←</span> {label}
-</a>
+<div class="mb-8 flex md:mb-10">
+  <a
+    href={href}
+    data-back-link
+    {...props}
+    class="inline-block rounded-sm text-sm font-medium text-neutral-500 antialiased transition-colors hover:text-neutral-950 focus-visible:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-50 dark:focus-visible:text-neutral-50 focus-visible:outline-offset-2"
+  >
+    <span aria-hidden="true">←</span> {label}
+  </a>
+</div>
 
 <script src="../scripts/back-link.ts"></script>
