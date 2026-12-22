@@ -27,9 +27,9 @@
 @layer components {
   /*
     Every <details> on the site opens and closes with a short height and fade
-    transition, timed like the mobile nav menu. It's pure CSS, so the content
-    stays reachable without JS, and find-in-page and scripts that set "open"
-    animate the same way. Browsers without ::details-content or
+    transition, a little quicker than the mobile nav menu. It's pure CSS, so
+    the content stays reachable without JS, and find-in-page and scripts that
+    set "open" animate the same way. Browsers without ::details-content or
     interpolate-size, and anyone who prefers reduced motion, get the instant
     toggle instead.
   */
@@ -43,9 +43,9 @@
       opacity: 0;
       overflow-y: clip;
       transition:
-        content-visibility 300ms allow-discrete,
-        block-size 300ms ease-out,
-        opacity 300ms ease-out;
+        content-visibility 200ms allow-discrete,
+        block-size 200ms ease-out,
+        opacity 200ms ease-out;
     }
 
     details[open]::details-content {
