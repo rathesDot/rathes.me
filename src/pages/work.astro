@@ -255,7 +255,11 @@ const galleryBleed = "-mx-4 md:mx-[calc(50%-min(480px,50vw-32px))]"
               <Paragraph class="mb-0">
                 {study.links.map((link, index) => (
                   <>
-                    {index > 0 && <span class="mx-2">·</span>}
+                    {index > 0 && (
+                      <span class="mx-2 text-[#a3a3a3] dark:text-neutral-500">
+                        ·
+                      </span>
+                    )}
                     <Link href={link.href} target="_blank">
                       {link.label}
                     </Link>
