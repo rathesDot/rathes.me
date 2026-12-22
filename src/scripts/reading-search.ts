@@ -41,7 +41,7 @@ const syncUrl = (term: string) => {
     url.searchParams.delete("q")
   }
 
-  window.history.replaceState(null, "", url)
+  window.history.replaceState(window.history.state, "", url)
 }
 
 // Nothing renders the search term server-side anymore, so a shared ?q= link
@@ -57,3 +57,26 @@ if (input) {
 }
 
 applyFilter(initialTerm)
+
+// Remember which lists are open in this history entry, so coming back from a
+// book (its "← Reading" link or the browser's back button) reopens them even
+// when the browser reloads the page instead of restoring it from its cache.
+const details = [
+  ...document.querySelectorAll<HTMLDetailsElement>("[data-book-group] details"),
+]
+
+const saved: unknown = window.history.state?.openLists
+if (Array.isArray(saved) && saved.length === details.length) {
+  details.forEach((item, index) => {
+    item.open = saved[index] === true
+  })
+}
+
+details.forEach((item) => {
+  item.addEventListener("toggle", () => {
+    window.history.replaceState(
+      { ...window.history.state, openLists: details.map((d) => d.open) },
+      ""
+    )
+  })
+})
