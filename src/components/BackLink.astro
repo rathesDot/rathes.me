@@ -1,0 +1,24 @@
+---
+type Props = {
+  href: string
+  label: string
+}
+
+const { href, label } = Astro.props
+---
+
+{/*
+  A quiet "← Section" link above a detail page's title. It is a plain link,
+  so it works without JS; scripts/back-link.ts upgrades it to history.back()
+  when the visitor came from that list, which keeps their scroll position
+  and opened groups.
+*/}
+<a
+  href={href}
+  data-back-link
+  class="inline-block rounded-sm text-sm font-medium text-neutral-500 antialiased transition-colors hover:text-neutral-950 focus-visible:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-50 dark:focus-visible:text-neutral-50 focus-visible:outline-offset-2"
+>
+  <span aria-hidden="true">←</span> {label}
+</a>
+
+<script src="../scripts/back-link.ts"></script>

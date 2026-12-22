@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro"
 
+import BackLink from "@/components/BackLink.astro"
 import Heading from "@/components/Heading.astro"
 import Link from "@/components/Link.astro"
 import Paragraph from "@/components/Paragraph.astro"
@@ -23,6 +24,7 @@ const { title, author, url, description, genres, rating } = book
 <Layout title={title} description={description} path={getBookUrl(book)}>
   <main class="mx-auto space-y-4 py-4">
     <BookSchema book={book} />
+    <BackLink href="/reading" label="Reading" />
     <header>
       <Heading as="h1" class="mb-0">
         {title}
