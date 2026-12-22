@@ -1,4 +1,4 @@
-export {}
+import { rememberOpenDetails } from "./remember-open"
 
 const input = document.querySelector<HTMLInputElement>("#search")
 const groups = document.querySelectorAll<HTMLElement>("[data-post-group]")
@@ -42,7 +42,7 @@ const syncUrl = (term: string) => {
     url.searchParams.delete("q")
   }
 
-  window.history.replaceState(null, "", url)
+  window.history.replaceState(window.history.state, "", url)
 }
 
 // Nothing renders the search term server-side anymore, so a shared ?q= link
@@ -64,3 +64,5 @@ if (more && initialTerm) {
 }
 
 applyFilter(initialTerm)
+
+rememberOpenDetails("details[data-more], [data-post-group] details")

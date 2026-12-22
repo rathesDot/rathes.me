@@ -7,6 +7,7 @@ import { AUTHOR_NAME, SITE_URL } from "@/src/site.config"
 
 import Layout from "@/layouts/Layout.astro"
 
+import BackLink from "@/components/BackLink.astro"
 import Heading from "@/components/Heading.astro"
 import BlogPostingSchema from "@/components/BlogPostingSchema.astro"
 import { components } from "@/components/mdx"
@@ -101,6 +102,10 @@ const machineDate = data.date.toISOString().slice(0, 10)
         path,
       }}
     />
+    {/* The list is English, whatever the post's language. */}
+    <div class="mb-4 flex">
+      <BackLink href="/writing" label="Writing" lang="en" />
+    </div>
     <header class="mb-4 max-w-[52ch] space-y-1">
       <Heading as="h1" class="mb-1">
         {data.title}
