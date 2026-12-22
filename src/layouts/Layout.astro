@@ -23,11 +23,20 @@ const { introLogo = false, ...props } = Astro.props
 const navItems = [
   { href: "/about", label: "About" },
   { href: "/work", label: "Work" },
-  { href: "/writing", label: "Writing" },
+  // Blog posts live under /blog but belong to the Writing section.
+  { href: "/writing", label: "Writing", sections: ["/writing", "/blog"] },
   { href: "/reading", label: "Reading" },
   { href: "/photography", label: "Photos" },
   { href: "https://aheenam.com", label: "Studio", external: true },
 ]
+
+// Static builds use the "file" format, so a page's path can end in .html.
+const path = Astro.url.pathname.replace(/(\.html|\/)$/, "")
+const isCurrent = (item: (typeof navItems)[number]) =>
+  !item.external &&
+  (item.sections ?? [item.href]).some(
+    (section) => path === section || path.startsWith(`${section}/`)
+  )
 ---
 
 <BaseLayout {...props}>
@@ -77,7 +86,8 @@ const navItems = [
                   href={item.href}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noopener noreferrer" : undefined}
-                  class="flex items-center px-1 py-2 text-xs font-medium text-neutral-600 antialiased transition-[color,opacity] hover:text-neutral-950 md:inline-flex md:px-3 md:py-4 dark:text-neutral-400 dark:hover:text-neutral-100"
+                  aria-current={isCurrent(item) ? "page" : undefined}
+                  class="flex items-center px-1 py-2 text-xs font-medium text-neutral-600 antialiased transition-[color,opacity] hover:text-neutral-950 aria-[current=page]:text-neutral-950 md:inline-flex md:px-3 md:py-4 dark:text-neutral-400 dark:hover:text-neutral-100 dark:aria-[current=page]:text-neutral-50"
                 >
                   {item.external ? (
                     <ExternalText>{item.label}</ExternalText>
