@@ -11,8 +11,9 @@ const { class: className } = Astro.props
 {/*
   The "↗" that marks a link leaving the site. It follows the text after a thin
   space, a word joiner and a no-break space, as in Sketch, so it never starts a
-  line on its own. It is inline-block so the link's underline doesn't run
-  through it.
+  line on its own. The two spaces are set at 0.8125em and the arrow at the
+  link's own size, also as in Sketch. It is inline-block so the link's
+  underline doesn't run through the spaces or the arrow.
 */}
 <span
   aria-hidden="true"
@@ -21,5 +22,6 @@ const { class: className } = Astro.props
     className
   )}
 >
-  {"\u2009\u2060\u00a0↗"}
+  <span class="text-[0.8125em]">{"\u2009\u2060\u00a0"}</span>
+  {"↗"}
 </span>
