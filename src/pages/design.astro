@@ -4,104 +4,62 @@ import { Icon } from "astro-icon/components"
 import Layout from "@/layouts/Layout.astro"
 
 import BackLink from "@/components/BackLink.astro"
+import ExternalText from "@/components/ExternalText.astro"
 import Heading, { heading } from "@/components/Heading.astro"
 import Link from "@/components/Link.astro"
 import Logo from "@/components/Logo.astro"
 import Paragraph from "@/components/Paragraph.astro"
-import UnorderedList from "@/components/mdx/UnorderedList.astro"
 import ListContainer from "@/components/list/Container.astro"
 
 import BookListItem from "@/patterns/BookListItem.astro"
 import PostRow from "@/patterns/PostRow.astro"
 import WorkTile from "@/patterns/WorkTile.astro"
 
-import { getLatestBlogposts } from "@/services/blog"
-import { getCurrentlyReading } from "@/services/books"
+import { getAllBlogPosts, getLatestBlogposts } from "@/services/blog"
+import { getAllBooks } from "@/services/books"
 
 import OffsetImage from "@/assets/home/offset.png"
 
 // Everything below renders the site's real components and classes, so this
 // page changes when the design does.
 
-const posts = (await getLatestBlogposts()).slice(0, 3)
-const books = getCurrentlyReading().slice(0, 2)
+const posts = await getLatestBlogposts(3)
+const [latestGroup, previousGroup] = (await getAllBlogPosts()).filter(
+  ([, posts]) => posts.length
+)
 
-const ringedSizes = [48, 36, 24]
-const filledSizes = [20, 16]
+const bookTitles = [
+  "Project Hail Mary",
+  "Die Auferstehung",
+  "Rødstrupe, The Redbreast (Harry Hole 3)",
+]
+const allBooks = getAllBooks()
+const books = bookTitles.flatMap(
+  (title) => allBooks.find((book) => book.title === title) ?? []
+)
 
-// The neutrals the code uses. The classes are written out in full so
-// Tailwind generates them.
+const logoSizes = [48, 36, 24, 20, 16]
+
+// The classes are written out in full so Tailwind generates them.
 const colours = [
-  {
-    name: "neutral-50",
-    hex: "#fafafa",
-    swatch: "bg-neutral-50",
-    use: "Page background",
-    dark: "neutral-950 page",
-  },
-  {
-    name: "white",
-    hex: "#ffffff",
-    swatch: "bg-white",
-    use: "Surfaces on the page: nav, open menu, cards, notes",
-    dark: "neutral-900 / 950 surfaces",
-  },
-  {
-    name: "neutral-100",
-    hex: "#f5f5f5",
-    swatch: "bg-neutral-100",
-    use: "Image tiles, search field",
-    dark: "neutral-900",
-  },
-  {
-    name: "neutral-200",
-    hex: "#e5e5e5",
-    swatch: "bg-neutral-200",
-    use: "Lines between list rows, borders",
-    dark: "neutral-800",
-  },
-  {
-    name: "neutral-400",
-    hex: "#a1a1a1",
-    swatch: "bg-neutral-400",
-    use: "Faint: “Read more”",
-    dark: "neutral-500",
-  },
-  {
-    name: "arrow grey",
-    hex: "#a3a3a3",
-    swatch: "bg-[#a3a3a3]",
-    use: "The external ↗, as set in Sketch",
-    dark: "neutral-500",
-  },
-  {
-    name: "neutral-500",
-    hex: "#737373",
-    swatch: "bg-neutral-500",
-    use: "Muted: captions, dates, the back link",
-    dark: "neutral-400",
-  },
-  {
-    name: "neutral-600",
-    hex: "#525252",
-    swatch: "bg-neutral-600",
-    use: "Sub: nav links, small headings, row meta",
-    dark: "neutral-400",
-  },
-  {
-    name: "neutral-900",
-    hex: "#171717",
-    swatch: "bg-neutral-900",
-    use: "Body text, caption names",
-    dark: "neutral-400 body",
-  },
-  {
-    name: "neutral-950",
-    hex: "#0a0a0a",
-    swatch: "bg-neutral-950",
-    use: "Ink: titles, the logo, the current nav item",
-    dark: "neutral-50 / white",
-  },
+  { name: "Neutral/50 · Page", hex: "#fafafa", swatch: "bg-neutral-50" },
+  { name: "Neutral/White · Surfaces", hex: "#ffffff", swatch: "bg-white" },
+  { name: "Neutral/100 · Tiles", hex: "#f5f5f5", swatch: "bg-neutral-100" },
+  { name: "Neutral/200 · Lines", hex: "#e5e5e5", swatch: "bg-neutral-200" },
+  { name: "Neutral/400 · Faint", hex: "#a1a1a1", swatch: "bg-neutral-400" },
+  { name: "Neutral/500 · Muted", hex: "#737373", swatch: "bg-neutral-500" },
+  { name: "Neutral/600 · Sub", hex: "#525252", swatch: "bg-neutral-600" },
+  { name: "Neutral/900 · Body", hex: "#171717", swatch: "bg-neutral-900" },
+  { name: "Neutral/950 · Ink", hex: "#0a0a0a", swatch: "bg-neutral-950" },
+]
+
+const navSpecimen = [
+  { href: "/about", label: "About" },
+  { href: "/work", label: "Work" },
+  { href: "/writing", label: "Writing", current: true },
+  { href: "/reading", label: "Reading" },
+  { href: "/photography", label: "Photos" },
+  { href: "https://aheenam.com", label: "Studio", external: true },
 ]
 
 const summaryStyles = heading({
@@ -110,7 +68,11 @@ const summaryStyles = heading({
     "flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden",
 })
 
-const label = "text-xs text-neutral-500 antialiased dark:text-neutral-400"
+const sectionHeading = heading({ level: "small", className: "mb-3" })
+const caption =
+  "mt-1 text-xs text-neutral-500 antialiased dark:text-neutral-400"
+const navText =
+  "text-xs font-medium text-neutral-600 antialiased dark:text-neutral-400"
 ---
 
 <Layout
@@ -118,153 +80,161 @@ const label = "text-xs text-neutral-500 antialiased dark:text-neutral-400"
   description="The design language behind rathes.me: logo, type, colour, layout and the components I build the site from."
   path="/design"
 >
-  <main class="space-y-16 py-4 lg:py-8">
-    <section>
-      <Heading as="h1">Design</Heading>
-      <Paragraph>
-        This is how my site looks and why. Everything on this page is the real
-        thing: the logo, the type and the components are the same ones every
-        other page uses, so this page can't drift from the site.
-      </Paragraph>
-      <Paragraph>
-        The idea is simple: one typeface, neutrals only, one narrow column, and
-        as little decoration as I can get away with.
-      </Paragraph>
-    </section>
+  <main class="pt-10 pb-8 md:pt-20 md:pb-12">
+    <h1 class="sr-only">Design</h1>
+    <Paragraph>
+      This is how I design this site: a quiet, neutral system built on one
+      typeface, a handful of greys and plenty of space. It's a living page, so
+      everything below uses the same pieces as the rest of the site.
+    </Paragraph>
 
-    <section class="space-y-4">
-      <Heading as="h2">Logo</Heading>
-      <Paragraph>
-        My mark is an “rs” drawn as a single kolam loop. Above 20px it sits in a
-        thin ring. At 20px and below the ring crowds the loop, so the mark drops
-        it and becomes one filled shape, the outer edge of the ringed loop. The
-        Logo component picks the right one from its size.
-      </Paragraph>
-      <div class="grid gap-4 sm:grid-cols-2">
-        <div class="flex h-40 items-center justify-center gap-6 bg-white text-neutral-950 ring-1 ring-neutral-200 ring-inset dark:ring-neutral-800">
-          {ringedSizes.map((size) => (
-            <Logo size={size} />
-          ))}
-          {filledSizes.map((size) => (
+    <section class="mt-16">
+      <h2 class={sectionHeading}>Logo</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="flex h-32 items-center justify-center gap-6 bg-neutral-100 text-neutral-900 dark:bg-neutral-900 dark:text-neutral-50">
+          {logoSizes.map((size) => (
             <Logo size={size} />
           ))}
         </div>
-        <div class="flex h-40 items-center justify-center gap-6 bg-neutral-950 text-white ring-1 ring-neutral-200 ring-inset dark:ring-neutral-800">
-          {ringedSizes.map((size) => (
-            <Logo size={size} />
-          ))}
-          {filledSizes.map((size) => (
+        <div class="flex h-32 items-center justify-center gap-6 bg-neutral-950 text-neutral-50 dark:ring-1 dark:ring-neutral-800 dark:ring-inset">
+          {logoSizes.map((size) => (
             <Logo size={size} />
           ))}
         </div>
       </div>
-      <p class={label}>48, 36 and 24px ringed; 20 and 16px filled.</p>
-      <UnorderedList>
-        <li>
-          Keep clear space around the mark of at least a quarter of its size.
-        </li>
-        <li>Never use the ring at 20px or below.</li>
-        <li>Never draw the small mark as a stroke.</li>
-        <li>Ink on light, white on dark. No other colours.</li>
-      </UnorderedList>
+      <p class="mt-2 text-xs text-neutral-500 antialiased dark:text-neutral-400">
+        Ringed mark at 48, 36 and 24px. Filled mark at 20 and 16px.
+      </p>
+      <div class="mt-6">
+        <Paragraph class="mb-3">
+          I use the ringed mark above 20px, and the filled mark at 20px and
+          below, like in the nav and the favicon.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          I leave clear space around the mark of at least a quarter of its
+          width.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          I don't put the ring on the small mark, I don't use a stroked mark at
+          small sizes, and I only use ink or inverse.
+        </Paragraph>
+      </div>
     </section>
 
-    <section class="space-y-4">
-      <Heading as="h2">Type</Heading>
-      <Paragraph>
-        I set everything in IBM Plex Sans, as a variable font. The site ships
-        its latin subset plus a 2 KB arrows-only subset, so ← and ↗ are Plex
-        too.
-      </Paragraph>
-      <div class="space-y-6 border-t border-neutral-200 pt-6 dark:border-neutral-800">
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Type</h2>
+      <div class="space-y-6">
         <div>
-          <p class={heading({ level: "h1", className: "mb-1" })}>Page title</p>
-          <p class={label}>24px, semibold</p>
+          <p class={heading({ level: "h1", className: "mb-0" })}>
+            IBM Plex Sans
+          </p>
+          <p class={caption}>One typeface, in regular, medium and semibold</p>
+        </div>
+        <div>
+          <p class={heading({ level: "h1", className: "mb-0" })}>Page title</p>
+          <p class={caption}>Page title · 24/30 semibold</p>
         </div>
         <div>
           <p class={heading({ level: "h2" })}>Section heading</p>
-          <p class={label}>18px, semibold</p>
+          <p class={caption}>Section heading · 18/28 semibold</p>
         </div>
         <div>
           <p class={heading({ level: "small" })}>Small heading</p>
-          <p class={label}>14px, semibold, neutral-600</p>
+          <p class={caption}>Small heading · 14/20 semibold · Neutral/600</p>
         </div>
         <div>
           <Paragraph class="mb-0">
-            Body text is 16px on a 28px line, in neutral-900, and never wider
-            than 65 characters.
+            I write body text at a comfortable size with plenty of line height,
+            so it is easy to read.
           </Paragraph>
-          <p class={label}>16/28, regular</p>
+          <p class={caption}>Body · 16/28 regular · Neutral/900</p>
         </div>
         <div>
           <p class="text-sm text-neutral-500 antialiased dark:text-neutral-400">
-            Dec 16, 2026
+            macOS app · Shipped
           </p>
-          <p class={label}>Meta: 14px, neutral-500</p>
+          <p class={caption}>Meta · 14/20 regular · Neutral/500</p>
         </div>
         <div>
-          <p class="text-xs font-medium text-neutral-600 antialiased dark:text-neutral-400">
-            About · Work · Writing
+          <p class:list={[navText, "flex gap-3.5"]}>
+            <span>About</span>
+            <span>Work</span>
+            <span>Writing</span>
           </p>
-          <p class={label}>Nav and row meta: 12px, medium for the nav</p>
+          <p class={caption}>Nav · 12/16 medium · Neutral/600</p>
+        </div>
+        <div>
+          <p class="text-xs text-neutral-600 antialiased dark:text-neutral-400">
+            16 Dec
+          </p>
+          <p class={caption}>Row meta · 12/16 regular · Neutral/600</p>
         </div>
       </div>
     </section>
 
-    <section class="space-y-4">
-      <Heading as="h2">Colour</Heading>
-      <Paragraph>
-        Neutrals only. Colour comes from the photos and the work, not from the
-        interface.
-      </Paragraph>
-      <ul class="border-t border-neutral-200 dark:border-neutral-800">
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Colour</h2>
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3">
         {colours.map((colour) => (
-          <li class="flex items-center gap-4 border-b border-neutral-200 py-3 dark:border-neutral-800">
+          <li>
             <span
               class:list={[
-                "size-10 shrink-0 ring-1 ring-neutral-900/10 ring-inset dark:ring-white/10",
+                "block h-14 border border-neutral-200 dark:border-neutral-800",
                 colour.swatch,
               ]}
             />
-            <span class="min-w-0 flex-1 text-sm antialiased">
-              <span class="block font-semibold text-neutral-950 dark:text-neutral-50">
-                {colour.name}{" "}
-                <span class="font-normal text-neutral-500 dark:text-neutral-400">
-                  {colour.hex}
-                </span>
-              </span>
-              <span class="block text-neutral-600 dark:text-neutral-400">
-                {colour.use}
-              </span>
+            <span class="mt-2 block text-sm text-neutral-900 antialiased dark:text-neutral-100">
+              {colour.name}
             </span>
-            <span class="hidden shrink-0 text-xs text-neutral-500 sm:block dark:text-neutral-400">
-              Dark: {colour.dark}
+            <span class="block text-xs text-neutral-500 antialiased dark:text-neutral-400">
+              {colour.hex}
             </span>
           </li>
         ))}
       </ul>
     </section>
 
-    <section class="space-y-4">
-      <Heading as="h2">Layout</Heading>
-      <Paragraph>
-        Every page is one column, 704px wide and centred. On phones it runs the
-        full width with 16px either side; photos and galleries may break out to
-        the edges.
-      </Paragraph>
-      <Paragraph>
-        On the home page, sections sit 48px apart. Titles have 16px below them,
-        and detail pages leave 32px (40px on desktop) between the back link and
-        the title.
-      </Paragraph>
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Layout</h2>
+      <div
+        class="relative h-[220px] bg-white ring-1 ring-neutral-200 ring-inset text-xs text-neutral-500 antialiased md:h-[180px] dark:bg-neutral-900 dark:ring-neutral-800 dark:text-neutral-400"
+        aria-hidden="true"
+      >
+        <p class="absolute top-3 left-3">
+          <span class="md:hidden">Frame · 375 · 16px gutters</span>
+          <span class="hidden md:inline">Frame · 1280</span>
+        </p>
+        <p class="absolute inset-y-0 left-0 hidden w-[22.5%] items-center justify-center md:flex">
+          288
+        </p>
+        <p class="absolute inset-y-0 right-0 hidden w-[22.5%] items-center justify-center md:flex">
+          288
+        </p>
+        <p class="absolute top-10 bottom-6 left-[4.27%] flex w-[91.47%] items-center justify-center bg-neutral-100 ring-1 ring-neutral-200 ring-inset md:left-[22.5%] md:w-[55%] dark:bg-neutral-800 dark:ring-neutral-700">
+          <span class="md:hidden">Column · 343</span>
+          <span class="hidden md:inline">Column · 704</span>
+        </p>
+      </div>
+      <div class="mt-6 md:hidden">
+        <Paragraph class="mb-3">
+          On mobile, text keeps a 16px gutter on both sides.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          Sections sit 48px apart, and images can run edge to edge.
+        </Paragraph>
+      </div>
+      <div class="mt-6 hidden md:block">
+        <Paragraph class="mb-3">
+          Text sits in one 704px column at x 288 in a 1280px frame.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          Sections sit 48px apart, and galleries can step out to 960px.
+        </Paragraph>
+      </div>
     </section>
 
-    <section class="space-y-4">
-      <Heading as="h2">Images</Heading>
-      <Paragraph>
-        Work images are 16:10 with square corners. Their caption is one line:
-        the name in body colour, then a short description in muted grey.
-      </Paragraph>
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Images</h2>
       <WorkTile
         href="/work#offset"
         image={OffsetImage}
@@ -273,133 +243,149 @@ const label = "text-xs text-neutral-500 antialiased dark:text-neutral-400"
         alt="Offset's menu, listing colleagues and their local times"
         sizes="(min-width: 768px) 704px, 100vw"
       />
-      <Paragraph>
-        Photos sit in two 344px columns with a 16px gap on desktop, and run edge
-        to edge on phones.
+      <div class="mt-6">
+        <Paragraph class="mb-3">
+          Project images are 16:10 with square corners, and a one-line caption:
+          the name in body colour, the description muted.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          Photos sit in two 344px columns with a 16px gap on desktop, and run
+          edge to edge on mobile.
+        </Paragraph>
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Links</h2>
+      <div>
+        <Paragraph class="mb-6">
+          I underline inline links, like this one to{" "}
+          <Link href="/writing">{"my writing"}</Link>
+          {"."}
+        </Paragraph>
+        <Paragraph class="mb-6 last-of-type:mb-6">
+          External links get a small arrow, like{" "}
+          <Link href="https://aheenam.com" target="_blank">
+            {"Aheenam"}
+          </Link>
+          {"."}
+        </Paragraph>
+        <BackLink href="/writing" label="Writing" class="mb-0 md:mb-0" />
+      </div>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Navigation</h2>
+      <ul class="flex flex-wrap gap-x-4 gap-y-2 md:gap-x-6" data-nav-specimen>
+        {navSpecimen.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
+              class:list={[
+                navText,
+                "block transition-[color,opacity] hover:text-neutral-950 dark:hover:text-neutral-100",
+                item.current && "text-neutral-950 dark:text-neutral-50",
+              ]}
+            >
+              {item.external ? (
+                <ExternalText>{item.label}</ExternalText>
+              ) : (
+                item.label
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Paragraph class="mt-6 mb-0">
+        The current section is ink (#0a0a0a), and the others are Neutral/600
+        (#525252). Hovering a link dims the others.
       </Paragraph>
     </section>
 
-    <section class="space-y-4">
-      <Heading as="h2">Links</Heading>
-      <Paragraph>
-        Links in text are underlined in a light grey that darkens on hover, like
-        this one to my <Link href="/about">about page</Link>. Links that leave
-        the site end in an arrow, like{" "}
-        <Link href="https://aheenam.com" target="_blank">
-          {"Aheenam"}
-        </Link>
-        {"."} The arrow follows a thin space, a word joiner and a no-break
-        space, set slightly smaller than the text, so it never sits alone on a
-        line. It is a faint #a3a3a3 and never underlined.
-      </Paragraph>
-      <Paragraph>
-        Detail pages start with a quiet link back to their list:
-      </Paragraph>
-      <BackLink href="/writing" label="Writing" />
-    </section>
-
-    <section class="space-y-4">
-      <Heading as="h2">Navigation</Heading>
-      <Paragraph>
-        The nav at the top of this page is the real one. Links are neutral-600;
-        the section I'm in is ink. On desktop, hovering one link fades the
-        others to 70%. On phones the menu folds out under the logo.
-      </Paragraph>
-    </section>
-
-    <section class="space-y-4">
-      <Heading as="h2">Lists</Heading>
-      <Paragraph>
-        Lists of posts and projects are ruled rows: the title on the left and
-        its date or note on the right, which drops under the title on phones.
-        Rows have 15px above and 17px below on desktop, and 8px either side on
-        phones. On desktop, hovering a row fades the others to 40%.
-      </Paragraph>
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Lists</h2>
       <ul class="hover-list">
         {posts.map((post) => (
           <PostRow post={post} />
         ))}
       </ul>
-      <Paragraph>Book lists fade the same way:</Paragraph>
-      <ListContainer class="hover-list space-y-3">
+      <Paragraph class="mt-6 mb-0">
+        Rows are ruled with a 1px line. Hovering a row fades the others to 40%.
+      </Paragraph>
+      <ListContainer class="hover-list space-y-3 not-first:mt-6 not-first:mb-0">
         {books.map((book) => (
           <BookListItem book={book} />
         ))}
       </ListContainer>
     </section>
 
-    <section class="space-y-4">
-      <Heading as="h2">Collapsibles</Heading>
-      <Paragraph>
-        Long archives fold by year. Only the latest year is open at first; on
-        Reading, so is what I'm currently reading. They open and close in 200ms,
-        height and fade together, and instantly if you prefer reduced motion.
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Collapsibles</h2>
+      <div class="space-y-6">
+        {[latestGroup, previousGroup].map(
+          (group, index) =>
+            group && (
+              <details class="group block" open={index === 0}>
+                <summary class={summaryStyles}>
+                  <Icon
+                    name="heroicons:chevron-right-16-solid"
+                    class="size-4 group-open:hidden"
+                  />
+                  <Icon
+                    name="heroicons:chevron-down-16-solid"
+                    class="hidden size-4 group-open:block"
+                  />
+                  {group[0]}
+                </summary>
+                <ul class="hover-list mt-4 pl-5">
+                  {group[1].slice(0, 2).map((post) => (
+                    <PostRow post={post} />
+                  ))}
+                </ul>
+              </details>
+            )
+        )}
+      </div>
+      <Paragraph class="mt-6 mb-0">
+        Only the latest year starts open. Groups open and close with a 200ms
+        height change and a fade, and switch instantly with reduced motion.
       </Paragraph>
-      <div class="space-y-4">
-        <details class="group block" open>
-          <summary class={summaryStyles}>
-            <Icon
-              name="heroicons:chevron-right-16-solid"
-              class="size-4 group-open:hidden"
-            />
-            <Icon
-              name="heroicons:chevron-down-16-solid"
-              class="hidden size-4 group-open:block"
-            />
-            Open by default
-          </summary>
-          <Paragraph class="mt-3 pl-5">The newest group starts open.</Paragraph>
-        </details>
-        <details class="group block">
-          <summary class={summaryStyles}>
-            <Icon
-              name="heroicons:chevron-right-16-solid"
-              class="size-4 group-open:hidden"
-            />
-            <Icon
-              name="heroicons:chevron-down-16-solid"
-              class="hidden size-4 group-open:block"
-            />
-            Closed by default
-          </summary>
-          <Paragraph class="mt-3 pl-5">
-            Older groups wait until you open them, or until a search or
-            find-in-page matches something inside.
-          </Paragraph>
-        </details>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Footer</h2>
+      <Paragraph class="mb-3">
+        I balance the footer line, so “Say hi!” never ends up alone on its own
+        line.
+      </Paragraph>
+    </section>
+
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Motion</h2>
+      <div>
+        <Paragraph class="mb-3">I keep motion subtle and short.</Paragraph>
+        <Paragraph class="mb-3">
+          I only animate when it explains a change, like opening a group.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          With reduced motion on, everything changes instantly.
+        </Paragraph>
       </div>
     </section>
 
-    <section class="space-y-4">
-      <Heading as="h2">Footer</Heading>
-      <Paragraph>
-        Every page ends with the same line asking you to say hi. It uses
-        balanced wrapping, so it breaks into even lines instead of leaving one
-        word behind.
-      </Paragraph>
-    </section>
-
-    <section class="space-y-4">
-      <Heading as="h2">Motion</Heading>
-      <UnorderedList>
-        <li>Motion is short and only there to explain a change.</li>
-        <li>
-          The home logo fades into the nav as you scroll, lists fade on hover,
-          and groups fold open.
-        </li>
-        <li>If you prefer reduced motion, all of it turns off.</li>
-      </UnorderedList>
-    </section>
-
-    <section class="space-y-4">
-      <Heading as="h2">Voice</Heading>
-      <UnorderedList>
-        <li>I write in the first person, calmly and briefly.</li>
-        <li>
-          Product and brand names are written the way their makers write them.
-        </li>
-        <li>No marketing tone.</li>
-      </UnorderedList>
+    <section class="mt-20">
+      <h2 class={sectionHeading}>Voice</h2>
+      <div>
+        <Paragraph class="mb-3">I write in the first person.</Paragraph>
+        <Paragraph class="mb-3">
+          I keep it calm and plain, without hype.
+        </Paragraph>
+        <Paragraph class="mb-3">
+          I say things once, in short sentences.
+        </Paragraph>
+      </div>
     </section>
   </main>
 </Layout>
