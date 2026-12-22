@@ -1,0 +1,57 @@
+---
+import Link from "@/components/Link.astro"
+import Logo from "@/components/Logo.astro"
+
+import { cx } from "@/src/cva.config"
+
+type Props = {
+  links: { href: string; label: string }[]
+  // Links the logo there. Without it, the logo is the home page's, which
+  // hands over to the nav as it scrolls away (scripts/intro-logo.ts).
+  logoHref?: string
+  // Breaks the links into two rows after this many on mobile.
+  breakAfter?: number
+  class?: string
+}
+
+const { links, logoHref, breakAfter, class: className } = Astro.props
+const LogoWrapper = logoHref ? "a" : "span"
+---
+
+{/*
+  The centred intro: the ringed logo, a paragraph (the slot) and a row of
+  uppercase links.
+*/}
+<div class={cx("text-center", className)}>
+  <LogoWrapper
+    href={logoHref}
+    title={logoHref ? "Home" : undefined}
+    data-intro-logo={logoHref ? undefined : ""}
+    class="inline-block align-top"
+  >
+    <Logo size={36} class="text-neutral-900 dark:text-neutral-100" />
+  </LogoWrapper>
+  <p class="mx-auto mt-4 max-w-[572px] text-lg leading-normal text-neutral-900 antialiased md:text-[22px] dark:text-neutral-100">
+    <slot />
+  </p>
+  <ul
+    class={cx(
+      "mt-[18px] flex flex-wrap justify-center gap-x-[18px] gap-y-2 text-xs font-medium tracking-[0.06em] uppercase",
+      // The break is a row of its own, so each gap is half of the 12px.
+      breakAfter && "gap-y-1.5 md:gap-y-2"
+    )}
+  >
+    {links.map((link, index) => (
+      <>
+        <li>
+          <Link href={link.href} class="text-neutral-900">
+            {link.label}
+          </Link>
+        </li>
+        {index + 1 === breakAfter && (
+          <li aria-hidden="true" class="basis-full md:hidden" />
+        )}
+      </>
+    ))}
+  </ul>
+</div>

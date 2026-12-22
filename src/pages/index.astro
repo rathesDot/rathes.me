@@ -5,7 +5,6 @@ import Layout from "@/layouts/Layout.astro"
 
 import Heading, { heading } from "@/components/Heading.astro"
 import Link from "@/components/Link.astro"
-import Logo from "@/components/Logo.astro"
 import SiteSchema from "@/components/SiteSchema.astro"
 import ListRoot from "@/components/list/Root.astro"
 import ListContainer from "@/components/list/Container.astro"
@@ -16,6 +15,7 @@ import { getLatestBlogposts } from "@/services/blog"
 import { getCurrentlyReading } from "@/services/books"
 
 import PostRow from "@/patterns/PostRow.astro"
+import Intro from "@/patterns/Intro.astro"
 import WorkTile from "@/patterns/WorkTile.astro"
 
 import OffsetImage from "@/assets/home/offset.png"
@@ -69,12 +69,9 @@ const books = getCurrentlyReading()
 >
   <main class="space-y-12">
     <SiteSchema />
-    <section class="pt-9 text-center md:pt-14">
+    <section class="pt-9 md:pt-14">
       <h1 class="sr-only">Rathes Sachchithananthan</h1>
-      <span data-intro-logo class="inline-block align-top">
-        <Logo size={36} class="text-neutral-900 dark:text-neutral-100" />
-      </span>
-      <p class="mx-auto mt-4 max-w-[572px] text-lg leading-normal text-neutral-900 antialiased md:text-[22px] dark:text-neutral-100">
+      <Intro links={introLinks}>
         I'm Rathes Sachchithananthan, a software engineer at{" "}
         <Link href="https://www.buffer.com/">Buffer</Link>, a founder at heart,
         and a diaspora Tamil living with my family in{" "}
@@ -82,16 +79,7 @@ const books = getCurrentlyReading()
           {"a small town in Germany"}
         </Link>
         {"."}
-      </p>
-      <ul class="mt-[18px] flex flex-wrap justify-center gap-x-[18px] gap-y-2 text-xs font-medium tracking-[0.06em] uppercase">
-        {introLinks.map((link) => (
-          <li>
-            <Link href={link.href} class="text-neutral-900">
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      </Intro>
     </section>
 
     <section aria-labelledby="work-heading" class="md:pt-6">
