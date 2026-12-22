@@ -30,7 +30,12 @@
       opacity: 0.7;
     }
 
-    .home-blog-list:has(a:hover) a:not(:hover) {
+    /* Link lists: hovering one row fades the others. */
+    .hover-list a {
+      transition: opacity 200ms;
+    }
+
+    .hover-list:has(a:hover) a:not(:hover) {
       opacity: 0.4;
     }
   }
