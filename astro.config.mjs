@@ -20,7 +20,7 @@ export default defineConfig({
   // font serves every weight the site uses from one request. Only the latin
   // subset is declared -- nothing in the content reaches into latin-ext, and
   // the glyphs that go past both (Tamil, hiragana, box drawing) fall back to a
-  // system font either way.
+  // system font either way. The arrows are the exception, see below.
   fonts: [
     {
       name: "IBM Plex Sans Variable",
@@ -35,6 +35,16 @@ export default defineConfig({
             src: [
               "@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2",
             ],
+          },
+          // Fontsource's subsets leave out the arrows block, so ← and ↗ come
+          // from a tiny arrows-only subset of the same font (see
+          // src/assets/fonts/README.md). Its unicode-range means browsers only
+          // fetch it on pages that show an arrow.
+          {
+            weight: "100 700",
+            style: "normal",
+            unicodeRange: ["U+2190-2199"],
+            src: ["./src/assets/fonts/ibm-plex-sans-arrows-wght-normal.woff2"],
           },
         ],
       },
