@@ -21,6 +21,15 @@ const applyFilter = (term: string) => {
     // A year with nothing left in it drops out entirely, the way the
     // server-rendered version used to skip empty groups.
     group.hidden = matches === 0
+
+    // Older years start collapsed, so open every year with a match while
+    // searching and go back to only the latest one when the search clears.
+    const details = group.querySelector<HTMLDetailsElement>("details")
+    if (details) {
+      details.open = query
+        ? matches > 0
+        : details.hasAttribute("data-default-open")
+    }
   })
 }
 

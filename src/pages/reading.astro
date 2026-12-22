@@ -16,6 +16,14 @@ const DESCRIPTION =
 
 const lists = getBookLists()
 
+// Currently reading and the latest year's list start open; the wishlist and
+// older years start collapsed.
+const latestYearList = lists.find(
+  ([title, books]) => title.startsWith("Reading List") && books.length
+)?.[0]
+const isOpenByDefault = (title: string) =>
+  title === "Currently reading" || title === latestYearList
+
 const summaryStyles = heading({
   level: "small",
   className:
@@ -48,7 +56,11 @@ const summaryStyles = heading({
       {lists.map(([listTitle, books]) =>
         books.length ? (
           <div data-book-group>
-            <details class="group block" open={listTitle !== "Wishlist"}>
+            <details
+              class="group block"
+              open={isOpenByDefault(listTitle)}
+              data-default-open={isOpenByDefault(listTitle) ? "" : undefined}
+            >
               <summary class={summaryStyles}>
                 <Icon
                   name="heroicons:chevron-right-16-solid"

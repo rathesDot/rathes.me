@@ -19,6 +19,7 @@ const DESCRIPTION =
   "I write about all sort of topics, not just tech! It could be related to start ups, design or just some of my personal thoughts"
 
 const groups = await getAllBlogPosts()
+const latestYear = groups.find(([, posts]) => posts.length)?.[0]
 
 const summaryStyles = heading({
   level: "small",
@@ -84,7 +85,12 @@ const summaryStyles = heading({
         posts.length ? (
           <div data-post-group>
             <ListRoot>
-              <details class="group block" open>
+              {/* Only the latest year starts open. */}
+              <details
+                class="group block"
+                open={year === latestYear}
+                data-default-open={year === latestYear ? "" : undefined}
+              >
                 <summary class={summaryStyles}>
                   <Icon
                     name="heroicons:chevron-right-16-solid"
