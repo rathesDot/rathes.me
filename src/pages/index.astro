@@ -23,7 +23,7 @@ import AisleZeroImage from "@/assets/home/aisle-zero.png"
 import LearnTamilImage from "@/assets/home/learn-tamil.png"
 import CoaldropYards1 from "@/assets/photos/202509_coaldrop_yards_1.jpg"
 import CoaldropYards2 from "@/assets/photos/202509_coaldrop_yards_2.jpg"
-import CoaldropYards3 from "@/assets/photos/202509_coaldrop_yards_3.jpg"
+import Kolvenburg from "@/assets/photos/202612_kolvenburg.jpg"
 
 const featured = {
   href: "/work#offset",
@@ -188,6 +188,13 @@ const books = getCurrentlyReading()
         <div class="-mx-4 flex flex-nowrap items-start gap-1 overflow-x-auto pb-2 pl-4 after:block after:w-3 after:shrink-0 after:content-[''] md:mx-0 md:pl-0 md:after:hidden">
           <div class="flex-none">
             <Image
+              src={Kolvenburg}
+              width={210}
+              alt="Moated stone house with a steep red roof and lit windows at dawn, seen across dry reeds, with the lights reflected in the water"
+            />
+          </div>
+          <div class="flex-none">
+            <Image
               src={CoaldropYards1}
               width={210}
               alt="Front of a black vintage Oldsmobile Cutlass parked against a brick wall"
@@ -198,13 +205,6 @@ const books = getCurrentlyReading()
               src={CoaldropYards2}
               width={210}
               alt="Front of a black vintage car at a street market, with shoppers browsing stalls behind it"
-            />
-          </div>
-          <div class="flex-none">
-            <Image
-              src={CoaldropYards3}
-              width={210}
-              alt="A teal Datsun 260Z parked outside a restaurant at dusk"
             />
           </div>
         </div>
