@@ -1,11 +1,6 @@
 {
   "Wishlist": [
     {
-      "title": "Spartan Gold (Fargo Adventures 1)",
-      "url": "https://amzn.to/4784DB4",
-      "author": "Clive Cussler, Grant Blackwood"
-    },
-    {
       "title": "The Hunt For Atlantis (Wilde/Chase 1)",
       "url": "https://amzn.to/4qqk3In",
       "author": "Andy McDermott"
@@ -37,11 +32,6 @@
       "author": "Chris Bailey"
     },
     {
-      "title": "The Cat Who Saved Books",
-      "url": "https://amzn.to/42cltZQ",
-      "author": "Sôsuke Natsukawa"
-    },
-    {
       "title": "Fairy Tale",
       "url": "https://amzn.to/3OLuntX",
       "author": "Stephen King"
@@ -67,6 +57,16 @@
       "title": "Nemesis (Harry Hole 4)",
       "url": "https://link.amazon/B0807VdsG",
       "author": "Jo Nesbø"
+    },
+    {
+      "title": "Spartan Gold (Fargo Adventures 1)",
+      "url": "https://amzn.to/4784DB4",
+      "author": "Clive Cussler, Grant Blackwood"
+    },
+    {
+      "title": "The Cat Who Saved Books",
+      "url": "https://amzn.to/42cltZQ",
+      "author": "Sôsuke Natsukawa"
     }
   ],
   "Reading List 2026": [
